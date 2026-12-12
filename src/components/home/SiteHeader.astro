@@ -1,9 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import { TranslateIcon } from '@phosphor-icons/react/dist/ssr';
 import ThemeToggle from '../islands/ThemeToggle';
-import logoWhite from '../../assets/images/kevcastles-logo-white.png';
-import logoNavy from '../../assets/images/kevcastles-logo-navy.png';
+import Logo from '../ui/Logo.astro';
 import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -30,8 +28,7 @@ const links = [
 
 <header class="kc-header">
   <a href={homeHref} class="kc-header__brand">
-    <Image src={logoWhite} alt="" width={30} height={28} densities={[1, 2]} class="hidden object-contain dark:block" />
-    <Image src={logoNavy} alt="" width={30} height={28} densities={[1, 2]} class="block object-contain dark:hidden" />
+    <Logo size={40} />
     <span>{name}</span>
   </a>
 
@@ -90,10 +87,32 @@ const links = [
     text-decoration: none;
   }
 
+  /*
+   * Desde tablet el header va en una sola fila y la marca crece. Entre 768 y 899px el tamaño
+   * completo no cabe en su columna y descentra el menú, así que ahí va uno intermedio.
+   */
+  @media (width >= 768px) {
+    .kc-header__brand {
+      --logo-size: 48px;
+      gap: 12px;
+    }
+  }
+
+  @media (width >= 900px) {
+    .kc-header__brand {
+      --logo-size: 56px;
+      gap: 14px;
+      font-size: 24px;
+      line-height: 28px;
+    }
+  }
+
   /* En los teléfonos más angostos (320px) la pixel a 18px empuja los botones fuera de la pantalla. */
   @media (width < 360px) {
     .kc-header__brand {
-      font-size: 16px;
+      --logo-size: 30px;
+      gap: 8px;
+      font-size: 14px;
     }
   }
 

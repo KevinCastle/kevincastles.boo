@@ -1,0 +1,33 @@
+---
+/**
+ * El logo (el dibujo de Kevin). Es un SVG de un color usado como máscara, así que toma el color
+ * del texto (`currentColor`): sirve para los dos temas con un solo archivo, que el navegador
+ * guarda en caché.
+ */
+import logoUrl from '../../assets/images/logo.svg?url';
+
+interface Props {
+  /**
+   * Alto en px; el ancho sale de la proporción del dibujo. El contenedor puede cambiarlo con la
+   * variable --logo-size (por ejemplo, en un media query).
+   */
+  size?: number;
+  class?: string;
+}
+
+const { size = 30, class: className } = Astro.props;
+---
+
+<span class:list={['kc-logo', className]} style={`--logo-url: url("${logoUrl}"); --logo-default-size: ${size}px`} aria-hidden="true"></span>
+
+<style is:global>
+  .kc-logo {
+    display: block;
+    flex: none;
+    /* viewBox del SVG: 303 × 320 */
+    width: calc(var(--logo-size, var(--logo-default-size)) * 303 / 320);
+    height: var(--logo-size, var(--logo-default-size));
+    background: currentColor;
+    mask: var(--logo-url) center / contain no-repeat;
+  }
+</style>

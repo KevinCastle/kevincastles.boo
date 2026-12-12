@@ -21,6 +21,9 @@ const { title, description, lang = 'en', noindex = false } = Astro.props;
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#131a26" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/grain.png" as="image" />
     <!--
       Fija el tema antes del primer pintado para evitar el destello.

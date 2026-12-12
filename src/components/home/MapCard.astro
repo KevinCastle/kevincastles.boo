@@ -2,8 +2,7 @@
 import { Image } from 'astro:assets';
 import { MapPinIcon } from '@phosphor-icons/react/dist/ssr';
 import BentoCard from '../ui/BentoCard.astro';
-import logoWhite from '../../assets/images/kevcastles-logo-white.png';
-import logoNavy from '../../assets/images/kevcastles-logo-navy.png';
+import Logo from '../ui/Logo.astro';
 import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -67,8 +66,7 @@ const imageProps = {
     )
   }
   <div class="kc-map__pin" aria-hidden="true">
-    <Image src={logoWhite} alt="" width={30} height={28} densities={[1, 2]} class="hidden object-contain dark:block" />
-    <Image src={logoNavy} alt="" width={30} height={28} densities={[1, 2]} class="block object-contain dark:hidden" />
+    <Logo size={48} />
   </div>
   <p class="kc-map__label">
     <MapPinIcon size={14} aria-hidden="true" />
@@ -131,13 +129,23 @@ const imageProps = {
     top: 46%;
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
+    width: 68px;
+    height: 68px;
     border: 3px solid var(--amber);
     border-radius: var(--radius-full);
+    color: var(--ink);
     background: var(--surface);
     box-shadow: 0 0 0 8px var(--glow-amber);
     transform: translate(-50%, -50%);
+  }
+
+  /* Bajo 768px la card del mapa es baja: un pin más chico no pisa el crédito ni la etiqueta. */
+  @media (width < 768px) {
+    .kc-map__pin {
+      --logo-size: 36px;
+      width: 52px;
+      height: 52px;
+    }
   }
 
   .kc-map__label {

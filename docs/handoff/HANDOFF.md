@@ -25,8 +25,7 @@ design-system/
   reference-components.css         ← clases kc-* de los previews (referencia, no para importar tal cual)
   components/                      ← guías de BentoCard, Button y Tag
 assets/
-  kevcastles-logo-white.png        ← logo 城 para dark (240×224)
-  kevcastles-logo-navy.png         ← logo 城 para light
+  logo.svg                         ← logo (el dibujo de Kevin), un color: toma currentColor (ui/Logo.astro)
   avatar.webp                      ← foto, 500×500
   grain.png                        ← textura de grano/estática, 160×160 en mosaico
   icons/                           ← SVG de Phosphor (referencia; en código usa @phosphor-icons/react)
