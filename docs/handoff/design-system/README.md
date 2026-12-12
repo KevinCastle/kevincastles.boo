@@ -33,9 +33,9 @@ Hay dos temas: **Dark**, el primario (el Panic Mode original), y **Light**.
 
 - **Instrument Sans** (`--font-sans`) para todo el texto. **JetBrains Mono** (`--font-mono`) para eyebrows, etiquetas y código. **Bitcount Grid Double** (`--font-pixel`) es la pixel de acento. Las tres vienen de Google Fonts.
 - **La pixel rompe el estilo a propósito.** Úsala para destacar algo grande que **no** sea el título principal: un año ("2015"), el nombre de un proyecto en su card, una palabra clave. Reglas:
-  - Máximo **una** por vista, en `amber-ink` o `ink`.
+  - Máximo **una por card**, en `amber-ink` o `ink`, para números y nombres cortos. En la home va en: el nombre del header, el año de "Writing code since", los años de experiencia, el número de cada fun fact, el nombre de cada proyecto en los casos de estudio y el total de contribuciones. No sumar más sin una razón: si está en todas partes deja de destacar.
   - Nunca en párrafos, botones, navegación ni el nombre del hero.
-  - Mínimo `feature-sm` (32px). Más chica se vuelve ilegible; ahí va `label`.
+  - Mínimo `feature-sm` (32px). Más chica se vuelve ilegible; ahí va `label`. Única excepción: el nombre del header, a 18px (16px bajo 360px), que es una marca corta y no texto para leer.
   - Siempre como texto real, no como imagen, para que se pueda leer, traducir e indexar.
   - Cuando sea solo decorativa, repite el contenido en texto accesible o márcala con `aria-hidden`.
 - Escala:

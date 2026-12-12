@@ -85,8 +85,16 @@ const links = [
     gap: 10px;
     width: fit-content;
     color: var(--ink);
-    font-weight: 600;
+    font: 400 18px/24px var(--font-pixel);
+    white-space: nowrap;
     text-decoration: none;
+  }
+
+  /* En los teléfonos más angostos (320px) la pixel a 18px empuja los botones fuera de la pantalla. */
+  @media (width < 360px) {
+    .kc-header__brand {
+      font-size: 16px;
+    }
   }
 
   .kc-header__nav {

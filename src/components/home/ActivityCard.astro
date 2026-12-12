@@ -20,10 +20,8 @@ const weeks = Math.ceil(activity.levels.length / 7);
 /** En cards angostas solo caben las últimas 18 semanas, como en el diseño mobile. */
 const NARROW_WEEKS = 18;
 const hiddenWhenNarrow = Math.max(weeks - NARROW_WEEKS, 0) * 7;
-const summary =
-  activity.total === null
-    ? t('activity.pending')
-    : t('activity.total').replace('{total}', activity.total.toLocaleString(locale));
+/** El total va en la pixel y el resto de la frase alrededor: "{total} contributions…". */
+const [totalBefore, totalAfter] = t('activity.total').split('{total}');
 
 /** Texto del tooltip de cada día ("3 contributions on Wed, Mar 4"). Sin datos reales, no hay. */
 const dateFormat = new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -57,7 +55,17 @@ const tips = activity.days?.map(({ date, count }) => {
   </div>
   {tips && <span class="kc-activity__tip" data-activity-tip hidden />}
   <div class="kc-activity__footer">
-    <p class="text-body-sm text-ink-muted">{summary}</p>
+    {
+      activity.total === null ? (
+        <p class="text-body-sm text-ink-muted">{t('activity.pending')}</p>
+      ) : (
+        <p class="kc-activity__total text-body-sm text-ink-muted">
+          {totalBefore}
+          <span class="kc-activity__total-num">{activity.total.toLocaleString(locale)}</span>
+          {totalAfter}
+        </p>
+      )
+    }
     {/* Como la grilla, la leyenda es solo visual: el total ya resume la actividad. */}
     <div class="kc-activity__legend font-mono text-label text-ink-muted" aria-hidden="true">
       <span>{t('activity.less')}</span>
@@ -173,6 +181,11 @@ const tips = activity.days?.map(({ date, count }) => {
     align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
+  }
+
+  .kc-activity__total-num {
+    color: var(--ink);
+    font: 400 32px/36px var(--font-pixel);
   }
 
   .kc-activity__legend {

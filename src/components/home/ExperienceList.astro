@@ -17,13 +17,18 @@ const t = useTranslations(locale);
 /** "Now", "Hoy", "Present"…: el trabajo actual, que lleva la insignia. */
 const isCurrent = (end: string) => /^(now|present|hoy|actual(idad)?|presente)$/i.test(end.trim());
 
-// Años desde el primer trabajo, con el año más antiguo que aparezca en "Desde".
-const startYears = items.map((job) => Number(job.start.match(/\d{4}/)?.[0])).filter(Number.isFinite);
-const years = startYears.length > 0 ? new Date().getFullYear() - Math.min(...startYears) : 0;
+/**
+ * Años cumplidos en frontend desde diciembre de 2020. Se calcula en cada build (hay uno diario),
+ * así que sube solo cada diciembre.
+ */
+const FRONTEND_SINCE = { year: 2020, month: 12 };
+const now = new Date();
+const months = (now.getUTCFullYear() - FRONTEND_SINCE.year) * 12 + (now.getUTCMonth() + 1 - FRONTEND_SINCE.month);
+const years = Math.floor(months / 12);
 ---
 
 <BentoCard as="section" class:list={['gap-4', className]} aria-labelledby="experience-title" data-experience>
-  <div class="flex items-end justify-between gap-3">
+  <div class="flex items-baseline justify-between gap-3">
     <h2 id="experience-title" class="font-mono text-label text-ink-muted uppercase">{t('experience.title')}</h2>
     {
       years > 0 && (
@@ -128,10 +133,8 @@ const years = startYears.length > 0 ? new Date().getFullYear() - Math.min(...sta
   }
 
   .kc-exp__years-num {
-    font-size: 28px;
-    line-height: 28px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    color: var(--amber-ink);
+    font: 400 32px/36px var(--font-pixel);
   }
 
   .kc-exp__years-label {
