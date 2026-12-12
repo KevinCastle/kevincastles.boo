@@ -1,0 +1,21 @@
+---
+interface Props {
+  /** Posición traducida, p. ej. "1 of 2". Va como nombre accesible del slide. */
+  label: string;
+  /** Elemento del slide. */
+  as?: 'div' | 'article' | 'figure' | 'li';
+  class?: string;
+}
+
+const { label, as: Element = 'div', class: className } = Astro.props;
+---
+
+<Element
+  class:list={['kc-carousel__slide', className]}
+  data-carousel-slide
+  role="group"
+  aria-roledescription="slide"
+  aria-label={label}
+>
+  <slot />
+</Element>

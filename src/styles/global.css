@@ -315,9 +315,148 @@
     box-shadow: inset 0 0 0 1px var(--violet-ink);
   }
 
+  /*
+   * Dentro de la card ámbar los colores se invierten: rellenos navy con
+   * texto ámbar (9.9:1) y foco en navy, porque el foco ámbar no se vería.
+   */
+  .kc-card--accent :focus-visible {
+    outline-color: var(--on-amber);
+  }
+
+  .kc-card--accent .kc-tag {
+    background: var(--on-amber);
+    color: var(--amber);
+  }
+
+  .kc-card--accent .kc-btn {
+    border-color: color-mix(in srgb, var(--on-amber) 35%, transparent);
+    color: var(--on-amber);
+  }
+
+  .kc-card--accent .kc-btn:hover {
+    background: color-mix(in srgb, var(--on-amber) 8%, transparent);
+  }
+
+  .kc-card--accent .kc-btn--primary,
+  .kc-card--accent .kc-btn--primary:hover {
+    background: var(--on-amber);
+    border-color: var(--on-amber);
+    color: var(--amber);
+  }
+
+  /* Carousel: el comportamiento vive en la isla Carousel.tsx. */
+  .kc-carousel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .kc-carousel__heading {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .kc-carousel[data-tone="accent"] .kc-carousel__heading {
+    color: var(--on-amber);
+  }
+
+  .kc-carousel__arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .kc-carousel__arrow:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .kc-carousel[data-tone="accent"] .kc-carousel__arrow {
+    border-color: color-mix(in srgb, var(--on-amber) 25%, transparent);
+    color: var(--on-amber);
+  }
+
+  .kc-carousel[data-tone="accent"] .kc-carousel__arrow:hover {
+    background: color-mix(in srgb, var(--on-amber) 8%, transparent);
+  }
+
+  /* Sin JavaScript es una fila con scroll horizontal; con JS, el mismo scroll con snap. */
+  .kc-carousel__track {
+    position: relative;
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .kc-carousel[data-per-view="one"] .kc-carousel__track {
+    gap: var(--space-6);
+  }
+
+  /* Con JS hay flechas y teclado: la barra de scroll sobra. */
+  .kc-carousel[data-enhanced] .kc-carousel__track {
+    scrollbar-width: none;
+  }
+
+  .kc-carousel[data-enhanced] .kc-carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kc-carousel__slide {
+    flex: 0 0 auto;
+    margin: 0;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .kc-carousel[data-per-view="one"] .kc-carousel__slide {
+    flex-basis: 100%;
+  }
+
+  .kc-carousel__dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .kc-carousel__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--line);
+    transition: width var(--duration-base) var(--ease-standard);
+  }
+
+  .kc-carousel__dot[data-active] {
+    width: 20px;
+    background: var(--ink);
+  }
+
+  .kc-carousel[data-tone="accent"] .kc-carousel__dot {
+    background: color-mix(in srgb, var(--on-amber) 30%, transparent);
+  }
+
+  .kc-carousel[data-tone="accent"] .kc-carousel__dot[data-active] {
+    background: var(--on-amber);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .kc-card--link:hover {
       transform: none;
+    }
+
+    .kc-carousel__dot {
+      transition: none;
     }
 
     .kc-static:hover::before {

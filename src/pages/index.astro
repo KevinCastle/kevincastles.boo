@@ -5,14 +5,41 @@
  * Se reemplaza por la home real en el siguiente paso.
  */
 import { Image } from 'astro:assets';
-import { DownloadSimpleIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRightIcon, DownloadSimpleIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BentoCard from '../components/ui/BentoCard.astro';
 import Button from '../components/ui/Button.astro';
 import Tag from '../components/ui/Tag.astro';
 import ThemeToggle from '../components/islands/ThemeToggle';
+import Carousel from '../components/islands/Carousel';
+import CarouselSlide from '../components/ui/CarouselSlide.astro';
 import logoWhite from '../assets/images/kevcastles-logo-white.png';
 import logoNavy from '../assets/images/kevcastles-logo-navy.png';
+
+// Contenido de prueba. En la home real viene de Atril.
+const projects = [
+  {
+    eyebrow: '01 · Atril',
+    title: 'Serverless architecture, DX & AI tooling',
+    summary: 'A tiny headless CMS for custom sites — and the CMS behind this portfolio.',
+    stack: ['Vue 3', 'TypeScript', 'Hono', 'Cloudflare'],
+  },
+  {
+    eyebrow: '02 · Email builder',
+    title: '[What it demonstrates]',
+    summary: '[One line about the email builder]',
+    stack: ['[Stack]'],
+  },
+];
+
+const favorites = [
+  { title: 'Persona 5 Royal', kind: 'Playing' },
+  { title: 'The Stormlight Archive', kind: 'Reading' },
+  { title: 'Sly', kind: 'Warlock, Half-Elf' },
+  { title: '[Title]', kind: '[Watching]' },
+  { title: '[Title]', kind: '[Listening]' },
+  { title: '[Title]', kind: '[Favorite]' },
+];
 ---
 
 <BaseLayout
@@ -52,10 +79,39 @@ import logoNavy from '../assets/images/kevcastles-logo-navy.png';
         <p class="text-body-sm text-ink-muted">For case studies and paragraphs over three lines.</p>
       </BentoCard>
 
-      <BentoCard tone="accent" href="#" tvStatic class="md:col-span-2">
-        <p class="font-mono text-label uppercase">01 · Atril</p>
-        <h2 class="text-h2">Accent + TV static</h2>
-        <p class="text-body-sm">One accent card per view. Static only on project cards.</p>
+<BentoCard tone="accent" tvStatic class="md:col-span-2">
+        <Carousel
+          client:visible
+          label="Case studies"
+          prevLabel="Previous project"
+          nextLabel="Next project"
+          positionTemplate="Project {current} of {total}"
+          tone="accent"
+          dots
+        >
+          {
+            projects.map((project, index) => (
+              <CarouselSlide as="article" label={`${index + 1} of ${projects.length}`} class="flex flex-col gap-3">
+                <p class="font-mono text-label uppercase">{project.eyebrow}</p>
+                <h3 class="text-h3">{project.title}</h3>
+                <p class="text-body-sm">{project.summary}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  {project.stack.map((tech) => <Tag>{tech}</Tag>)}
+                </div>
+                <div class="mt-1 flex flex-wrap gap-2">
+                  <Button variant="primary" href="#">
+                    Case study
+                    <ArrowRightIcon size={16} aria-hidden="true" />
+                  </Button>
+                  <Button href="#">
+                    <GithubLogoIcon slot="icon" size={16} aria-hidden="true" />
+                    GitHub
+                  </Button>
+                </div>
+              </CarouselSlide>
+            ))
+          }
+        </Carousel>
       </BentoCard>
 
       <BentoCard>
@@ -72,6 +128,31 @@ import logoNavy from '../assets/images/kevcastles-logo-navy.png';
           <Tag>Astro</Tag>
           <Tag variant="outline">Side project</Tag>
         </div>
+      </BentoCard>
+
+      <BentoCard class="md:col-span-2">
+        <Carousel
+          client:visible
+          label="Things I'm into"
+          prevLabel="Previous item"
+          nextLabel="Next item"
+          positionTemplate="Item {current} of {total}"
+          perView="auto"
+        >
+          {
+            favorites.map((item, index) => (
+              <CarouselSlide as="figure" label={`${index + 1} of ${favorites.length}`} class="flex w-30 flex-col gap-1.5">
+                <div class="grid aspect-2/3 place-items-center rounded-sm border border-line bg-surface-raised p-2 text-center text-body-sm text-ink-muted">
+                  Cover
+                </div>
+                <figcaption class="text-body-sm">
+                  <span class="block font-semibold">{item.title}</span>
+                  <span class="text-ink-muted">{item.kind}</span>
+                </figcaption>
+              </CarouselSlide>
+            ))
+          }
+        </Carousel>
       </BentoCard>
 
       <BentoCard class="md:col-span-4">
