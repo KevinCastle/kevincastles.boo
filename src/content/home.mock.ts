@@ -11,7 +11,6 @@ import type {
   Project,
   StackGroup,
   Uses,
-  Weather,
 } from './types';
 import deskPhoto from '../assets/images/desk-keyboard.webp';
 
@@ -118,8 +117,6 @@ export const stack: StackGroup[] = [
   { name: 'Testing', items: ['Vitest', 'Jest', 'Playwright'] },
 ];
 
-/** Mock: en el paso de datos vivos viene del clima real de Santiago. */
-export const weather: Weather = { temperature: 24, description: 'Clear sky' };
 
 /**
  * Fallback cuando no hay GITHUB_TOKEN: la grilla pseudoaleatoria del canvas.

@@ -80,11 +80,6 @@ export interface StackGroup {
   items: string[];
 }
 
-export interface Weather {
-  temperature: number;
-  description: string;
-}
-
 export interface Activity {
   /** Niveles 0–4 por día, de la semana más antigua a la más nueva, columna por columna. */
   levels: number[];

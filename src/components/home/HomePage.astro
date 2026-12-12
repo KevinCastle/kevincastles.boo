@@ -19,7 +19,7 @@ import SiteFooter from './SiteFooter.astro';
 import { GITHUB_TOKEN } from 'astro:env/server';
 import { fetchContributionActivity } from '../../lib/github';
 import { getHomeContent } from '../../content/atril';
-import { activity as mockActivity, weather } from '../../content/home.mock';
+import { activity as mockActivity } from '../../content/home.mock';
 import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -27,6 +27,8 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+/** Centro de Santiago, para el clima. */
+const SANTIAGO = { latitude: -33.4489, longitude: -70.6693 };
 const t = useTranslations(locale);
 const { profile, experience, funFacts, projects, favorites, uses, stack } = await getHomeContent(locale);
 const activity = (await fetchContributionActivity(profile.githubLogin, GITHUB_TOKEN)) ?? mockActivity;
@@ -55,7 +57,7 @@ const activity = (await fetchContributionActivity(profile.githubLogin, GITHUB_TO
             facts={funFacts}
             class="kc-a-status"
           />
-          <WeatherCard locale={locale} weather={weather} city={profile.location} class="kc-a-weather" />
+          <WeatherCard locale={locale} city={profile.location} coordinates={SANTIAGO} class="kc-a-weather" />
           <MapCard locale={locale} city={profile.location} class="kc-a-map" />
           <SinceCard locale={locale} year={profile.codingSince} note={profile.codingSinceNote} class="kc-a-since" />
           <StackCard locale={locale} groups={stack} class="kc-a-stack" />
