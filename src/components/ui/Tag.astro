@@ -1,0 +1,11 @@
+---
+interface Props {
+  /** filled: violeta, para tecnologías. outline: para categorías ("Side project", "Work"). */
+  variant?: 'filled' | 'outline';
+  class?: string;
+}
+
+const { variant = 'filled', class: className } = Astro.props;
+---
+
+<span class:list={['kc-tag', variant === 'outline' && 'kc-tag--outline', className]}><slot /></span>

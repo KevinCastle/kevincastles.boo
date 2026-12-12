@@ -1,0 +1,93 @@
+---
+/*
+ * Página temporal: muestra las primitivas del sistema sobre el fondo,
+ * en los dos temas, para compararlas con el diseño antes de maquetar la home.
+ * Se reemplaza por la home real en el siguiente paso.
+ */
+import { Image } from 'astro:assets';
+import { DownloadSimpleIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoCard from '../components/ui/BentoCard.astro';
+import Button from '../components/ui/Button.astro';
+import Tag from '../components/ui/Tag.astro';
+import ThemeToggle from '../components/islands/ThemeToggle';
+import logoWhite from '../assets/images/kevcastles-logo-white.png';
+import logoNavy from '../assets/images/kevcastles-logo-navy.png';
+---
+
+<BaseLayout
+  title="Kevin Castillo — Design system primitives"
+  description="Work in progress: primitives of the portfolio design system."
+  noindex
+>
+  <div class="mx-auto flex max-w-page flex-col gap-6 px-8 pt-6 pb-12">
+    <header class="flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 font-semibold text-ink no-underline">
+        <Image src={logoWhite} alt="" width={30} height={28} densities={[1, 2]} class="hidden object-contain dark:block" />
+        <Image src={logoNavy} alt="" width={30} height={28} densities={[1, 2]} class="block object-contain dark:hidden" />
+        <span>Kevin Castillo</span>
+      </a>
+      <ThemeToggle client:load label="Switch theme" />
+    </header>
+
+    <main class="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <BentoCard as="section" class="md:col-span-2">
+        <p class="font-mono text-label text-ink-muted uppercase">Glass · static</p>
+        <h2 class="text-h2">BentoCard</h2>
+        <p class="text-body-sm text-ink-muted">
+          Frosted glass over the backdrop. Falls back to a solid surface without backdrop-filter or with reduced
+          transparency.
+        </p>
+      </BentoCard>
+
+      <BentoCard href="#">
+        <p class="font-mono text-label text-ink-muted uppercase">Glass · link</p>
+        <h3 class="text-h3">Clickable card</h3>
+        <p class="text-body-sm text-ink-muted">Lifts 4px on hover.</p>
+      </BentoCard>
+
+      <BentoCard tone="solid">
+        <p class="font-mono text-label text-ink-muted uppercase">Solid</p>
+        <h3 class="text-h3">Long text</h3>
+        <p class="text-body-sm text-ink-muted">For case studies and paragraphs over three lines.</p>
+      </BentoCard>
+
+      <BentoCard tone="accent" href="#" tvStatic class="md:col-span-2">
+        <p class="font-mono text-label uppercase">01 · Atril</p>
+        <h2 class="text-h2">Accent + TV static</h2>
+        <p class="text-body-sm">One accent card per view. Static only on project cards.</p>
+      </BentoCard>
+
+      <BentoCard>
+        <p class="font-mono text-label text-ink-muted uppercase">Pixel accent</p>
+        <p class="font-pixel text-feature-md text-amber-ink" aria-hidden="true">2015</p>
+        <p class="text-body-sm text-ink-muted">Writing code since 2015</p>
+      </BentoCard>
+
+      <BentoCard>
+        <p class="font-mono text-label text-ink-muted uppercase">Tags</p>
+        <div class="flex flex-wrap gap-2">
+          <Tag>TypeScript</Tag>
+          <Tag>Vue 3</Tag>
+          <Tag>Astro</Tag>
+          <Tag variant="outline">Side project</Tag>
+        </div>
+      </BentoCard>
+
+      <BentoCard class="md:col-span-4">
+        <p class="font-mono text-label text-ink-muted uppercase">Buttons</p>
+        <div class="flex flex-wrap gap-3">
+          <Button variant="primary" href="#">
+            <DownloadSimpleIcon slot="icon" size={20} aria-hidden="true" />
+            Download CV
+          </Button>
+          <Button href="#">
+            <GithubLogoIcon slot="icon" size={20} aria-hidden="true" />
+            View on GitHub
+          </Button>
+          <Button>Ghost button</Button>
+        </div>
+      </BentoCard>
+    </main>
+  </div>
+</BaseLayout>

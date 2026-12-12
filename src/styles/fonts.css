@@ -1,0 +1,30 @@
+/*
+ * Fuentes autoalojadas desde Fontsource (sin Google Fonts).
+ * Se declaran con el mismo nombre de familia que usa tokens.css
+ * ("Instrument Sans", "JetBrains Mono", "Bitcount Grid Double"),
+ * así tokens.css se importa sin cambios. Solo el subset latin:
+ * cubre inglés y español.
+ */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 600;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Bitcount Grid Double";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/bitcount-grid-double/files/bitcount-grid-double-latin-wght-normal.woff2") format("woff2-variations");
+}

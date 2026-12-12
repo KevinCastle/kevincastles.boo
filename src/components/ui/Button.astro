@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'ghost';
+
+interface Props {
+  /** primary: ámbar, máximo uno por vista. ghost: todo lo demás. */
+  variant?: Variant;
+  /** Si navega, es un <a>; si no, un <button>. */
+  href?: string;
+  external?: boolean;
+  download?: boolean | string;
+  type?: 'button' | 'submit' | 'reset';
+  /** Obligatorio si el botón es solo un ícono. */
+  'aria-label'?: string;
+  class?: string;
+  id?: string;
+}
+
+const {
+  variant = 'ghost',
+  href,
+  external = false,
+  download,
+  type = 'button',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = ['kc-btn', variant === 'primary' && 'kc-btn--primary', className];
+
+const anchorProps: HTMLAttributes<'a'> = {
+  href,
+  download,
+  ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+};
+---
+
+{
+  href ? (
+    <a class:list={classes} {...anchorProps} {...rest}>
+      <slot name="icon" />
+      <slot />
+    </a>
+  ) : (
+    <button class:list={classes} type={type} {...rest}>
+      <slot name="icon" />
+      <slot />
+    </button>
+  )
+}

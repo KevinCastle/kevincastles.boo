@@ -1,0 +1,342 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss";
+@import "./fonts.css";
+/* Única fuente de valores. Se copia sin cambios desde el sistema de diseño. */
+@import "./tokens.css";
+
+/* docs/ trae ejemplos como bg-[#…] que Tailwind no debe generar. */
+@source not "../../docs";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Mapeo de tokens a utilidades de Tailwind.
+ * - Colores: apuntan a las variables, así cambian solos con data-theme.
+ * - Radios y fuentes: valor literal (mismo nombre que en tokens.css;
+ *   un var() al mismo nombre sería circular). Si cambian en el
+ *   sistema, hay que actualizarlos aquí también.
+ * - Espaciado: no se mapea; la escala del sistema es la de Tailwind.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-amber: var(--amber);
+  --color-on-amber: var(--on-amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-link: var(--link);
+  --color-violet: var(--violet);
+  --color-on-violet: var(--on-violet);
+  --color-violet-ink: var(--violet-ink);
+  --color-focus: var(--focus);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --radius-*: initial;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --font-*: initial;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: "Bitcount Grid Double", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Escala tipográfica del sistema (mismos valores que las clases de tokens.css). */
+  --text-*: initial;
+  --text-display: 56px;
+  --text-display--line-height: 60px;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: 40px;
+  --text-h1--line-height: 46px;
+  --text-h1--font-weight: 600;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: 28px;
+  --text-h2--line-height: 34px;
+  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-h3--font-weight: 600;
+  --text-lead: 18px;
+  --text-lead--line-height: 30px;
+  --text-body: 16px;
+  --text-body--line-height: 28px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 500;
+  --text-label--letter-spacing: 0.08em;
+  --text-code: 14px;
+  --text-code--line-height: 22px;
+  --text-feature: 96px;
+  --text-feature--line-height: 96px;
+  --text-feature-md: 56px;
+  --text-feature-md--line-height: 60px;
+  --text-feature-sm: 32px;
+  --text-feature-sm--line-height: 36px;
+
+  --container-page: 1376px;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* En pantallas chicas el vidrio baja a 12px de blur, por rendimiento. */
+@media (width < 600px) {
+  :root {
+    --blur-glass: 12px;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 28px;
+    color: var(--ink);
+    background-color: var(--surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--link);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Fondo de página: navy con glows y grano. Es lo que el vidrio desenfoca. */
+  .kc-backdrop {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(38% 45% at 16% 8%, var(--glow-amber), transparent 70%),
+      radial-gradient(40% 50% at 88% 72%, var(--glow-violet), transparent 70%),
+      var(--surface);
+  }
+
+  .kc-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/grain.png");
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+  }
+
+  /* Superficie de vidrio frosted. Un solo nivel: nunca vidrio sobre vidrio. */
+  .kc-glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+    backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .kc-glass {
+      background: var(--surface-raised);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .kc-glass {
+      background: var(--surface-raised);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* BentoCard */
+  .kc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  @media (width >= 768px) {
+    .kc-card {
+      padding: var(--space-6);
+    }
+  }
+
+  .kc-card--solid {
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+  }
+
+  .kc-card--accent {
+    background: var(--amber);
+    border: 1px solid var(--amber);
+    color: var(--on-amber);
+  }
+
+  .kc-card--link {
+    cursor: pointer;
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      box-shadow var(--duration-base) var(--ease-standard);
+  }
+
+  .kc-card--link:hover {
+    color: inherit;
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .kc-card--accent.kc-card--link:hover,
+  .kc-card--accent .kc-card__arrow {
+    color: var(--on-amber);
+  }
+
+  .kc-card__arrow {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    width: 16px;
+    height: 16px;
+    color: var(--ink-muted);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .kc-card--link:hover .kc-card__arrow {
+    color: var(--ink);
+  }
+
+  /* Estática de TV: solo como acento en el hover de cards de proyecto. */
+  .kc-static::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: url("/grain.png");
+    opacity: 0;
+    mix-blend-mode: screen;
+    transition: opacity var(--duration-fast) steps(2);
+  }
+
+  .kc-static:hover::before {
+    opacity: var(--static-opacity);
+    animation: kc-static 300ms steps(4) infinite;
+  }
+
+  /* Button */
+  .kc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: 600 15px/1 var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .kc-btn:hover {
+    color: var(--ink);
+    background: var(--surface-sunken);
+  }
+
+  .kc-btn--primary,
+  .kc-btn--primary:hover {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--on-amber);
+  }
+
+  .kc-btn--primary:hover {
+    filter: brightness(1.06);
+  }
+
+  /* Tag */
+  .kc-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--violet);
+    color: var(--on-violet);
+    font: 500 13px/1 var(--font-sans);
+    white-space: nowrap;
+  }
+
+  .kc-tag--outline {
+    background: transparent;
+    color: var(--violet-ink);
+    box-shadow: inset 0 0 0 1px var(--violet-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kc-card--link:hover {
+      transform: none;
+    }
+
+    .kc-static:hover::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes kc-static {
+  0% { background-position: 0 0; }
+  25% { background-position: -40px 30px; }
+  50% { background-position: 50px -20px; }
+  75% { background-position: -20px -50px; }
+  100% { background-position: 30px 40px; }
+}
+
+/* Transición de cambio de tema (View Transitions, donde exista). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-standard);
+}

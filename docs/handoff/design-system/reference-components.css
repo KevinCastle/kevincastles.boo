@@ -1,0 +1,169 @@
+@import url("https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap");
+
+/* Base */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 28px;
+  background: var(--surface);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.kc-stage { padding: var(--space-6); }
+.kc-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.kc-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+.kc-muted { color: var(--ink-muted); }
+
+/* Bento grid */
+.kc-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* BentoCard */
+.kc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+}
+@media (min-width: 768px) { .kc-card { padding: var(--space-6); } }
+.kc-card h2, .kc-card h3, .kc-card p { margin: 0; }
+.kc-card--accent { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+.kc-card--accent .kc-eyebrow, .kc-card--accent .kc-muted { color: var(--on-amber); }
+.kc-card--link { cursor: pointer; transition: transform 300ms ease, box-shadow 300ms ease; }
+.kc-card--link:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.kc-card__arrow {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 16px;
+  height: 16px;
+  color: var(--ink-muted);
+  transition: color 200ms ease;
+}
+.kc-card--link:hover .kc-card__arrow { color: var(--ink); }
+.kc-card--accent .kc-card__arrow { color: var(--on-amber); }
+
+/* Button */
+.kc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 600 15px/1 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.kc-btn:hover { background: var(--surface-sunken); }
+.kc-btn--primary { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+.kc-btn--primary:hover { background: var(--amber); filter: brightness(1.06); }
+
+/* Tag */
+.kc-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--violet);
+  color: var(--on-violet);
+  font: 500 13px/1 var(--font-sans);
+  white-space: nowrap;
+}
+.kc-tag--outline { background: transparent; color: var(--violet-ink); box-shadow: inset 0 0 0 1px var(--violet-ink); }
+
+/* Focus */
+.kc-card:focus-visible, .kc-btn:focus-visible, a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-card--link, .kc-btn, .kc-card__arrow { transition: none; }
+  .kc-card--link:hover { transform: none; }
+}
+
+/* Backdrop: navy + glows + grain. Lo que el vidrio refracta. */
+.kc-backdrop {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(40% 50% at 18% 12%, var(--glow-amber), transparent 70%),
+    radial-gradient(45% 55% at 85% 70%, var(--glow-violet), transparent 70%),
+    var(--surface);
+}
+.kc-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/grain.png");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+}
+
+/* BentoCard de vidrio (frosted) */
+.kc-card--glass {
+  background: var(--glass);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .kc-card--glass { background: var(--surface-raised); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .kc-card--glass { background: var(--surface-raised); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Estática de TV: acento puntual, nunca de fondo permanente */
+.kc-static { position: relative; }
+.kc-static::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: url("../assets/grain.png");
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 150ms steps(2);
+}
+.kc-static:hover::before { opacity: var(--static-opacity); animation: kc-static 300ms steps(4) infinite; }
+@keyframes kc-static {
+  0% { background-position: 0 0; }
+  25% { background-position: -40px 30px; }
+  50% { background-position: 50px -20px; }
+  75% { background-position: -20px -50px; }
+  100% { background-position: 30px 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-static:hover::before { animation: none; }
+}

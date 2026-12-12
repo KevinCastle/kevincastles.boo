@@ -1,0 +1,55 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr';
+
+type Tone = 'glass' | 'solid' | 'accent';
+type Tag = 'div' | 'section' | 'article' | 'aside' | 'li';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'class'> {
+  /**
+   * glass: vidrio frosted, la card por defecto de la home (siempre sobre .kc-backdrop).
+   * solid: superficie sólida, para texto largo.
+   * accent: relleno ámbar. Una sola por vista.
+   */
+  tone?: Tone;
+  /** Si se pasa, toda la card es un <a> y lleva la flecha. Nada de links anidados adentro. */
+  href?: string;
+  /** Abre el link en una pestaña nueva. */
+  external?: boolean;
+  /** Estática de TV en hover. Solo para cards de proyecto. */
+  tvStatic?: boolean;
+  /** Elemento cuando la card no es link. */
+  as?: Tag;
+  class?: string;
+}
+
+const {
+  tone = 'glass',
+  href,
+  external = false,
+  tvStatic = false,
+  as = 'div',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = [
+  'kc-card',
+  tone === 'glass' && 'kc-glass',
+  tone === 'solid' && 'kc-card--solid',
+  tone === 'accent' && 'kc-card--accent',
+  href && 'kc-card--link',
+  tvStatic && 'kc-static',
+  className,
+];
+
+const Element = href ? 'a' : as;
+const linkProps = href
+  ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
+  : {};
+---
+
+<Element class:list={classes} {...linkProps} {...rest}>
+  <slot />
+  {href && <ArrowUpRightIcon weight="bold" className="kc-card__arrow" aria-hidden="true" />}
+</Element>
