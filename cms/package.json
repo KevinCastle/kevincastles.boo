@@ -1,0 +1,13 @@
+{
+  "name": "kevin-portfolio-cms",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "atril-cms": "^0.3.0"
+  },
+  "scripts": {
+    "dev": "atril dev",
+    "deploy": "atril deploy",
+    "seed": "atril seed seed.ts"
+  }
+}

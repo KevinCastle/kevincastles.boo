@@ -79,7 +79,7 @@ export const projects: Project[] = [
     skillsTitle: 'Serverless architecture, DX & AI tooling',
     summary: 'A tiny headless CMS for custom sites — and the CMS behind this portfolio.',
     stack: ['Vue 3', 'TypeScript', 'Hono', 'Cloudflare'],
-    repoUrl: 'https://github.com/KevinCastle/atril',
+    repoUrl: 'https://github.com/KevinCastle/atril-cms',
   },
   {
     slug: 'email-builder',

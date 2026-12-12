@@ -1,0 +1,37 @@
+{
+  // CMS hecho con Atril. Los ids se obtienen con los comandos de "Producción" en el README de Atril.
+  "name": "kevin-portfolio-cms",
+  "main": "node_modules/atril-cms/src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  // El esquema de este sitio y sus rutas propias (.atril/ lo arma el comando atril).
+  "alias": {
+    "atril-site-config": "./atril.config.ts",
+    "atril-site-api": "./.atril/api.ts"
+  },
+  "assets": {
+    "directory": ".atril/admin",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*", "/mcp", "/mcp/*", "/authorize", "/oauth/*", "/.well-known/*"]
+  },
+  // npx wrangler d1 create kevin-portfolio-cms
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kevin-portfolio-cms",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Las de Atril más las del sitio (migrations/), juntas por el comando atril.
+      "migrations_dir": ".atril/migrations"
+    }
+  ],
+  // npx wrangler r2 bucket create kevin-portfolio-cms-media
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "kevin-portfolio-cms-media" }],
+  // npx wrangler kv namespace create OAUTH_KV
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" }],
+  "vars": {
+    // Orígenes que pueden leer la API pública desde el navegador ("*" = cualquiera)
+    "ALLOWED_ORIGINS": "*"
+  }
+  // Secretos opcionales (npx wrangler secret put NOMBRE): DEPLOY_HOOK_URL, PREVIEW_SECRET, READ_TOKEN
+}

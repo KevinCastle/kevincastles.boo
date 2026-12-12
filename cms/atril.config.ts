@@ -1,0 +1,140 @@
+import { defineConfig, f } from 'atril-cms'
+
+/**
+ * Lo que se edita del portafolio. Sigue los modelos de src/content/types.ts.
+ *
+ * Inglés es el idioma principal (/) y español el segundo (/es). Los textos tienen una versión
+ * por idioma; nombres propios, enlaces, años y tecnologías son iguales en ambos.
+ */
+export default defineConfig({
+  site: { name: 'Portafolio de Kevin' },
+  locales: ['en', 'es'],
+  collections: {
+    profile: {
+      type: 'single',
+      label: 'Perfil',
+      description: 'La tarjeta de presentación, el estado y los enlaces.',
+      fields: {
+        name: f.text({ label: 'Nombre', required: true, localized: false }),
+        greeting: f.text({ label: 'Saludo', required: true, max: 40 }),
+        summary: f.richtext({
+          label: 'Bajada',
+          required: true,
+          help: 'Lo que pongas en negrita se destaca. Los enlaces se muestran como enlaces.',
+        }),
+        location: f.text({ label: 'Ciudad', localized: false }),
+        timeZone: f.text({ label: 'Zona horaria', localized: false, help: 'Formato IANA, por ejemplo America/Santiago.' }),
+        status: f.text({ label: 'Estado', max: 40, help: 'Lo que aparece en status.sh.' }),
+        codingSince: f.number({ label: 'Programando desde (año)', min: 1990, max: 2100 }),
+        codingSinceNote: f.text({ label: 'Nota bajo el año', max: 80 }),
+        cvUrl: f.url({ label: 'CV (PDF)', localized: true, help: 'Puede ser distinto por idioma.' }),
+        github: f.url({ label: 'GitHub' }),
+        githubLogin: f.text({ label: 'Usuario de GitHub', localized: false, help: 'Para la actividad de contribuciones.' }),
+        linkedin: f.url({ label: 'LinkedIn' }),
+        email: f.text({ label: 'Correo', localized: false }),
+      },
+    },
+
+    experience: {
+      type: 'list',
+      label: 'Experiencia',
+      singular: 'experiencia',
+      titleField: 'company',
+      description: 'En el orden en que aparecen: la más reciente primero.',
+      fields: {
+        company: f.text({ label: 'Empresa', required: true, localized: false }),
+        role: f.text({ label: 'Cargo', required: true }),
+        start: f.text({ label: 'Desde', required: true, localized: false, placeholder: '2024' }),
+        end: f.text({ label: 'Hasta', required: true, placeholder: 'Now', help: 'Un año, o "Now" / "Hoy".' }),
+        open: f.boolean({ label: 'Mostrar abierta al cargar la página' }),
+        achievements: f.list({
+          label: 'Logros',
+          itemLabel: 'text',
+          max: 5,
+          fields: { text: f.textarea({ label: 'Logro', required: true, rows: 2 }) },
+        }),
+      },
+    },
+
+    projects: {
+      type: 'list',
+      label: 'Proyectos',
+      singular: 'proyecto',
+      titleField: 'name',
+      description: 'Los casos de estudio del carrusel.',
+      fields: {
+        name: f.text({ label: 'Nombre', required: true, localized: false }),
+        skillsTitle: f.text({ label: 'Título por habilidades', required: true, help: 'Qué demuestra el proyecto.' }),
+        summary: f.textarea({ label: 'Bajada', required: true, max: 140, rows: 2 }),
+        stack: f.list({
+          label: 'Stack',
+          itemLabel: 'tech',
+          fields: { tech: f.text({ label: 'Tecnología', required: true, localized: false }) },
+        }),
+        repoUrl: f.url({ label: 'Repositorio' }),
+        demoUrl: f.url({ label: 'Demo (opcional)' }),
+      },
+    },
+
+    favorites: {
+      type: 'list',
+      label: 'Cosas que me gustan',
+      singular: 'favorito',
+      titleField: 'title',
+      fields: {
+        title: f.text({ label: 'Título', required: true, localized: false }),
+        kind: f.text({ label: 'Tipo', required: true, help: 'Playing, Reading, Watching…' }),
+        image: f.image({ label: 'Portada', help: 'Vertical, 2:3.' }),
+        href: f.url({ label: 'Enlace (opcional)' }),
+      },
+    },
+
+    uses: {
+      type: 'single',
+      label: 'Lo que uso',
+      fields: {
+        hardware: f.list({
+          label: 'Hardware',
+          itemLabel: 'name',
+          fields: { name: f.text({ label: 'Nombre', required: true }), category: f.text({ label: 'Categoría', required: true }) },
+        }),
+        software: f.list({
+          label: 'Software',
+          itemLabel: 'name',
+          fields: { name: f.text({ label: 'Nombre', required: true }), category: f.text({ label: 'Categoría', required: true }) },
+        }),
+      },
+    },
+
+    stack: {
+      type: 'single',
+      label: 'Stack',
+      fields: {
+        groups: f.list({
+          label: 'Grupos',
+          itemLabel: 'name',
+          fields: {
+            name: f.text({ label: 'Grupo', required: true }),
+            items: f.list({
+              label: 'Tecnologías',
+              itemLabel: 'tech',
+              fields: { tech: f.text({ label: 'Tecnología', required: true, localized: false }) },
+            }),
+          },
+        }),
+      },
+    },
+
+    fun_facts: {
+      type: 'single',
+      label: 'Datos curiosos',
+      fields: {
+        facts: f.list({
+          label: 'Datos',
+          itemLabel: 'text',
+          fields: { text: f.text({ label: 'Dato', required: true }) },
+        }),
+      },
+    },
+  },
+})

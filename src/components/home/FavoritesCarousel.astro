@@ -33,7 +33,18 @@ const t = useTranslations(locale);
           label={formatPosition(t('slide.position'), index + 1, items.length)}
           class="flex w-30 flex-col gap-1.5"
         >
-          {item.image ? (
+          {typeof item.image === 'string' ? (
+            // Portada subida a Atril: ya viene achicada, se usa tal cual.
+            <img
+              src={item.image}
+              alt=""
+              width={120}
+              height={180}
+              loading="lazy"
+              decoding="async"
+              class="aspect-2/3 w-full rounded-sm border border-line object-cover"
+            />
+          ) : item.image ? (
             <Image
               src={item.image}
               alt=""

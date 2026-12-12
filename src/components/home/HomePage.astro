@@ -1,0 +1,71 @@
+---
+import '../../styles/home.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import IntroCard from './IntroCard.astro';
+import ExperienceList from './ExperienceList.astro';
+import FunFacts from './FunFacts.astro';
+import StatusTerminal from './StatusTerminal.astro';
+import WeatherCard from './WeatherCard.astro';
+import MapCard from './MapCard.astro';
+import SinceCard from './SinceCard.astro';
+import ActivityCard from './ActivityCard.astro';
+import CaseStudyCarousel from './CaseStudyCarousel.astro';
+import FavoritesCarousel from './FavoritesCarousel.astro';
+import UsesCard from './UsesCard.astro';
+import StackCard from './StackCard.astro';
+import ClosingCTA from './ClosingCTA.astro';
+import SiteFooter from './SiteFooter.astro';
+import { GITHUB_TOKEN } from 'astro:env/server';
+import { fetchContributionActivity } from '../../lib/github';
+import { getHomeContent } from '../../content/atril';
+import { activity as mockActivity, weather } from '../../content/home.mock';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const { profile, experience, funFacts, projects, favorites, uses, stack } = await getHomeContent(locale);
+const activity = (await fetchContributionActivity(profile.githubLogin, GITHUB_TOKEN)) ?? mockActivity;
+---
+
+<BaseLayout title={t('meta.title')} description={t('meta.description')} lang={locale}>
+  <div class="mx-auto flex max-w-page flex-col gap-6 px-4 pt-6 pb-12 md:px-8">
+    <SiteHeader locale={locale} name={profile.name} cvUrl={profile.cvUrl} current="home" />
+
+    <main class="kc-home flex flex-col gap-6">
+      <div class="kc-home__layout">
+        <div class="kc-home__col kc-home__col--side">
+          <IntroCard locale={locale} profile={profile} class="kc-a-intro" />
+          <ExperienceList locale={locale} items={experience} cvUrl={profile.cvUrl} class="kc-a-experience" />
+          <FunFacts locale={locale} facts={funFacts} class="kc-a-facts" />
+        </div>
+
+        <div class="kc-home__col kc-home__col--main">
+          <StatusTerminal
+            locale={locale}
+            status={profile.status}
+            city="Santiago"
+            timeZone={profile.timeZone}
+            class="kc-a-status"
+          />
+          <WeatherCard locale={locale} weather={weather} city={profile.location} class="kc-a-weather" />
+          <MapCard locale={locale} city={profile.location} class="kc-a-map" />
+          <SinceCard locale={locale} year={profile.codingSince} note={profile.codingSinceNote} class="kc-a-since" />
+          <ActivityCard locale={locale} activity={activity} class="kc-a-activity" />
+          <CaseStudyCarousel locale={locale} projects={projects} class="kc-a-cases" />
+          <FavoritesCarousel locale={locale} items={favorites} class="kc-a-favorites" />
+          <UsesCard locale={locale} hardware={uses.hardware} software={uses.software} class="kc-a-uses" />
+          <StackCard locale={locale} groups={stack} class="kc-a-stack" />
+        </div>
+      </div>
+
+      <ClosingCTA locale={locale} email={profile.email} cvUrl={profile.cvUrl} />
+    </main>
+
+    <SiteFooter locale={locale} name={profile.name} />
+  </div>
+</BaseLayout>

@@ -52,7 +52,8 @@ export interface Favorite {
   title: string;
   /** Playing, Reading, Watching… */
   kind: string;
-  image?: ImageMetadata;
+  /** Una imagen local o la URL de una subida a Atril. */
+  image?: ImageMetadata | string;
   href?: string;
 }
 

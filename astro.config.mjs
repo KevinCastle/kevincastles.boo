@@ -14,6 +14,8 @@ export default defineConfig({
     schema: {
       // Token de GitHub para el calendario de contribuciones. Solo se usa en el build.
       GITHUB_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // URL de Atril (el CMS en cms/). Sin ella, la home usa el contenido de prueba.
+      ATRIL_URL: envField.string({ context: 'server', access: 'public', optional: true }),
     },
   },
   vite: {

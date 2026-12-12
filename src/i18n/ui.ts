@@ -53,13 +53,59 @@ export const ui = {
     'footer.builtBy': 'Designed & built by',
     'footer.content': 'Content managed with',
   },
+  es: {
+    'meta.title': 'Kevin Castillo — Ingeniero frontend',
+    'meta.description':
+      'Ingeniero frontend en Santiago, Chile. Design systems, apps para Smart TV y aplicaciones web rápidas y accesibles.',
+    'nav.label': 'Principal',
+    'nav.home': 'Inicio',
+    'nav.projects': 'Proyectos',
+    'nav.cv': 'CV',
+    'lang.switch': 'Cambiar a inglés',
+    'theme.switch': 'Cambiar tema',
+    'intro.avatarAlt': 'Kevin Castillo',
+    'intro.downloadCv': 'Descargar CV',
+    'experience.title': 'Experiencia',
+    'experience.fullCv': 'CV completo',
+    'funFacts.title': 'Datos curiosos',
+    'status.label': 'Estado',
+    'weather.title': 'Clima',
+    'weather.in': 'en',
+    'map.label': 'Mapa de Santiago, Chile',
+    'since.title': 'Programando desde',
+    'activity.title': 'Actividad en GitHub',
+    'activity.total': '{total} contribuciones en los últimos 6 meses',
+    'activity.pending': '[N] contribuciones en los últimos 6 meses',
+    'activity.less': 'Menos',
+    'activity.more': 'Más',
+    'caseStudies.title': 'Casos de estudio',
+    'caseStudies.prev': 'Proyecto anterior',
+    'caseStudies.next': 'Proyecto siguiente',
+    'caseStudies.position': 'Proyecto {current} de {total}',
+    'caseStudies.cta': 'Caso de estudio',
+    'favorites.title': 'Lo que me gusta',
+    'favorites.prev': 'Anterior',
+    'favorites.next': 'Siguiente',
+    'favorites.position': 'Elemento {current} de {total}',
+    'favorites.cover': 'portada',
+    'uses.title': 'Lo que uso',
+    'uses.hardware': 'Hardware',
+    'uses.software': 'Software',
+    'stack.title': 'Stack',
+    'slide.position': '{current} de {total}',
+    'cta.title': '¿Buscas un ingeniero frontend?',
+    'cta.body': 'Estoy abierto a nuevos roles. Conversemos, o descarga mi CV.',
+    'cta.contact': 'Contáctame',
+    'footer.builtBy': 'Diseñado y desarrollado por',
+    'footer.content': 'Contenido gestionado con',
+  },
 } as const;
 
 export type UiKey = keyof (typeof ui)['en'];
 
 export function useTranslations(locale: Locale) {
   return function t(key: UiKey): string {
-    // Mientras no exista la versión en español, se usa la inglesa.
+    // Si falta un texto en un idioma, se usa el inglés.
     const dict = (ui as Record<string, Partial<Record<UiKey, string>>>)[locale] ?? ui.en;
     return dict[key] ?? ui.en[key];
   };
