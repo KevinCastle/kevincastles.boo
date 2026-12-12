@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr';
 import BentoCard from '../ui/BentoCard.astro';
 import type { Activity } from '../../content/types';
 import { useTranslations, type Locale } from '../../i18n/ui';
@@ -6,10 +7,13 @@ import { useTranslations, type Locale } from '../../i18n/ui';
 interface Props {
   locale: Locale;
   activity: Activity;
+  /** URL del perfil y usuario, para el link de la card. */
+  github: string;
+  githubLogin: string;
   class?: string;
 }
 
-const { locale, activity, class: className } = Astro.props;
+const { locale, activity, github, githubLogin, class: className } = Astro.props;
 const t = useTranslations(locale);
 
 const weeks = Math.ceil(activity.levels.length / 7);
@@ -20,17 +24,38 @@ const summary =
   activity.total === null
     ? t('activity.pending')
     : t('activity.total').replace('{total}', activity.total.toLocaleString(locale));
+
+/** Texto del tooltip de cada día ("3 contributions on Wed, Mar 4"). Sin datos reales, no hay. */
+const dateFormat = new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const tips = activity.days?.map(({ date, count }) => {
+  const day = dateFormat.format(new Date(`${date}T00:00:00Z`));
+  const key = count === 0 ? 'activity.dayNone' : count === 1 ? 'activity.dayOne' : 'activity.dayMany';
+  return t(key).replace('{count}', count.toLocaleString(locale)).replace('{date}', day);
+});
 ---
 
 <BentoCard as="section" class:list={['kc-activity justify-between gap-3', className]} aria-labelledby="activity-title">
-  <h2 id="activity-title" class="font-mono text-label text-ink-muted uppercase">{t('activity.title')}</h2>
-  <div class="kc-activity__grid" style={`--weeks: ${weeks}`} aria-hidden="true">
+  <div class="flex items-center justify-between gap-3">
+    <h2 id="activity-title" class="font-mono text-label text-ink-muted uppercase">{t('activity.title')}</h2>
+    <a class="kc-activity__profile font-mono text-label" href={github} target="_blank" rel="noopener noreferrer" aria-label={t('activity.profile')}>
+      @{githubLogin}
+      <ArrowUpRightIcon size={12} weight="bold" aria-hidden="true" />
+    </a>
+  </div>
+  {/* Solo visual (el total la resume): el tooltip es para mouse y no se anuncia. */}
+  <div class="kc-activity__grid" style={`--weeks: ${weeks}`} aria-hidden="true" data-activity-grid>
     {
       activity.levels.map((level, index) => (
-        <span class="kc-activity__cell" data-level={level} data-older={index < hiddenWhenNarrow || undefined} />
+        <span
+          class="kc-activity__cell"
+          data-level={level}
+          data-older={index < hiddenWhenNarrow || undefined}
+          data-tip={tips?.[index]}
+        />
       ))
     }
   </div>
+  {tips && <span class="kc-activity__tip" data-activity-tip hidden />}
   <div class="kc-activity__footer">
     <p class="text-body-sm text-ink-muted">{summary}</p>
     {/* Como la grilla, la leyenda es solo visual: el total ya resume la actividad. */}
@@ -42,9 +67,96 @@ const summary =
   </div>
 </BentoCard>
 
+<script>
+  /*
+   * Tooltip de la grilla: uno solo para toda la card, que se mueve a la celda bajo el mouse.
+   * Se posiciona con offsetLeft/offsetTop (relativos a la card), que no cambian con la
+   * inclinación 3D, y se mantiene dentro de la card (tiene overflow: hidden).
+   */
+  for (const grid of document.querySelectorAll<HTMLElement>('[data-activity-grid]')) {
+    const card = grid.closest<HTMLElement>('.kc-card');
+    const tip = card?.querySelector<HTMLElement>('[data-activity-tip]');
+    if (!card || !tip) continue;
+
+    const GAP = 6;
+
+    const show = (cell: HTMLElement) => {
+      const text = cell.dataset.tip;
+      if (!text) return;
+      tip.textContent = text;
+      tip.hidden = false;
+
+      // La card es el offsetParent de las celdas (la grilla no está posicionada).
+      const cellX = cell.offsetLeft;
+      const cellY = cell.offsetTop;
+      const left = cellX + cell.offsetWidth / 2 - tip.offsetWidth / 2;
+      const maxLeft = card.clientWidth - tip.offsetWidth - GAP;
+      const above = cellY - tip.offsetHeight - GAP;
+      tip.style.left = `${Math.min(Math.max(left, GAP), maxLeft)}px`;
+      // Si no cabe arriba (primeras filas), va debajo de la celda.
+      tip.style.top = `${above >= GAP ? above : cellY + cell.offsetHeight + GAP}px`;
+      cell.toggleAttribute('data-hover', true);
+    };
+
+    let current: HTMLElement | null = null;
+    const clear = () => {
+      current?.removeAttribute('data-hover');
+      current = null;
+      tip.hidden = true;
+    };
+
+    grid.addEventListener('pointerover', (event) => {
+      if (event.pointerType === 'touch') return;
+      const cell = (event.target as HTMLElement).closest<HTMLElement>('.kc-activity__cell');
+      if (!cell || cell === current) return;
+      current?.removeAttribute('data-hover');
+      current = cell;
+      show(cell);
+    });
+    grid.addEventListener('pointerleave', clear);
+  }
+</script>
+
 <style is:global>
   .kc-activity {
     min-height: 200px;
+  }
+
+  .kc-activity__profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .kc-activity__profile:hover,
+  .kc-activity__profile:focus-visible {
+    color: var(--ink);
+  }
+
+  .kc-activity__cell[data-hover] {
+    outline: 1.5px solid var(--ink);
+    outline-offset: 1px;
+  }
+
+  .kc-activity__tip {
+    position: absolute;
+    z-index: 1;
+    padding: 6px 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-hover);
+    color: var(--ink);
+    font: 500 12px/16px var(--font-sans);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .kc-activity__tip[hidden] {
+    display: none;
   }
 
   .kc-activity__grid {

@@ -16,6 +16,7 @@ const LEVELS = {
 type ContributionLevel = keyof typeof LEVELS;
 
 interface ContributionDay {
+  date: string;
   contributionCount: number;
   contributionLevel: ContributionLevel;
 }
@@ -36,7 +37,7 @@ const QUERY = `
     user(login: $login) {
       contributionsCollection(from: $from, to: $to) {
         contributionCalendar {
-          weeks { contributionDays { contributionCount contributionLevel } }
+          weeks { contributionDays { date contributionCount contributionLevel } }
         }
       }
     }
@@ -58,6 +59,7 @@ export function activityRange(now: Date, weeks = ACTIVITY_WEEKS): { from: Date; 
 export function toActivity(days: ContributionDay[]): Activity {
   return {
     levels: days.map((day) => LEVELS[day.contributionLevel] ?? 0),
+    days: days.map((day) => ({ date: day.date, count: day.contributionCount })),
     total: days.reduce((sum, day) => sum + day.contributionCount, 0),
   };
 }

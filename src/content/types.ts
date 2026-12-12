@@ -88,5 +88,10 @@ export interface Weather {
 export interface Activity {
   /** Niveles 0–4 por día, de la semana más antigua a la más nueva, columna por columna. */
   levels: number[];
+  /**
+   * Fecha (YYYY-MM-DD) y contribuciones de cada día, en el mismo orden que `levels`.
+   * Solo viene con datos reales: sin él, la grilla no muestra tooltip.
+   */
+  days?: Array<{ date: string; count: number }>;
   total: number | null;
 }

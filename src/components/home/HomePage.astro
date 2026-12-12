@@ -47,9 +47,12 @@ const activity = (await fetchContributionActivity(profile.githubLogin, GITHUB_TO
         <div class="kc-home__col kc-home__col--main">
           <StatusTerminal
             locale={locale}
-            status={profile.status}
+            profile={profile}
             city="Santiago"
-            timeZone={profile.timeZone}
+            experience={experience}
+            projects={projects}
+            stack={stack}
+            facts={funFacts}
             class="kc-a-status"
           />
           <WeatherCard locale={locale} weather={weather} city={profile.location} class="kc-a-weather" />
@@ -57,7 +60,7 @@ const activity = (await fetchContributionActivity(profile.githubLogin, GITHUB_TO
           <SinceCard locale={locale} year={profile.codingSince} note={profile.codingSinceNote} class="kc-a-since" />
           <StackCard locale={locale} groups={stack} class="kc-a-stack" />
           <CaseStudyCarousel locale={locale} projects={projects} class="kc-a-cases" />
-          <ActivityCard locale={locale} activity={activity} class="kc-a-activity" />
+          <ActivityCard locale={locale} activity={activity} github={profile.github} githubLogin={profile.githubLogin} class="kc-a-activity" />
           <UsesCard locale={locale} uses={uses} class="kc-a-uses" />
           <FavoritesCarousel locale={locale} items={favorites} class="kc-a-favorites" />
         </div>
