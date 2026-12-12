@@ -91,6 +91,16 @@ const t = useTranslations(locale);
     --deck-w: 118px;
   }
 
+  /* Si la fila estira la card (p. ej. junto a "What I use"), el mazo se centra en el alto sobrante. */
+  .kc-favorites .kc-deck {
+    flex: 1;
+  }
+
+  .kc-favorites .kc-deck__stage {
+    flex: 1;
+    align-content: center;
+  }
+
   @container (width >= 380px) {
     .kc-favorites {
       --deck-w: 132px;
@@ -128,10 +138,21 @@ const t = useTranslations(locale);
     text-align: center;
   }
 
+  /* Dos líneas de 18px, cada una en una fila: el mazo reserva justo ese alto (--deck-caption). */
+  .kc-favorites {
+    --deck-caption: 44px;
+  }
+
   .kc-favorites__caption {
     font-size: 13px;
     line-height: 18px;
     text-align: center;
+  }
+
+  .kc-favorites__caption > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   /* Zoom de la portada del centro bajo el mouse. Mientras se arrastra, nada crece. */

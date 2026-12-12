@@ -31,11 +31,12 @@ const t = useTranslations(locale);
     gap: 14px;
   }
 
+  /* Márgenes automáticos: si la card queda más alta (columna estirada), el dato se centra. */
   .kc-facts__body {
     display: flex;
-    flex: 1;
     align-items: flex-start;
     gap: 14px;
+    margin-block: auto;
   }
 
   .kc-facts__number {

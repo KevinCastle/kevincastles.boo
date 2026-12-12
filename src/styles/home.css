@@ -2,8 +2,7 @@
  * Layout de la home. Se adapta al ancho del contenedor (container queries),
  * según la sección "Responsive" del sistema de diseño:
  *   < 600     una columna (dos para clima + 2015), en el orden del mockup mobile, mapa incluido
- *   600–899   la columna izquierda arriba, grilla de 2 columnas
- *   900–1199  columna izquierda al costado, grilla de 2 columnas
+ *   600–1199  grilla de 2 columnas: intro y Fun facts junto a la experiencia, después el resto
  *   ≥ 1200    columna izquierda al costado, grilla de 4 columnas
  */
 /* Repite el orden de capas de global.css: si este archivo se carga antes, no debe cambiarlo. */
@@ -30,14 +29,14 @@
   }
 
   .kc-home .kc-a-intro { order: 1; }
-  .kc-home .kc-a-status { order: 2; }
-  .kc-home .kc-a-weather { order: 3; grid-column: span 1; }
-  .kc-home .kc-a-since { order: 4; grid-column: span 1; }
-  .kc-home .kc-a-map { order: 5; min-height: 150px; }
-  .kc-home .kc-a-cases { order: 6; }
-  .kc-home .kc-a-stack { order: 7; }
-  .kc-home .kc-a-experience { order: 8; }
-  .kc-home .kc-a-activity { order: 9; }
+  .kc-home .kc-a-experience { order: 2; }
+  .kc-home .kc-a-status { order: 3; }
+  .kc-home .kc-a-weather { order: 4; grid-column: span 1; }
+  .kc-home .kc-a-since { order: 5; grid-column: span 1; }
+  .kc-home .kc-a-map { order: 6; min-height: 150px; }
+  .kc-home .kc-a-cases { order: 7; }
+  .kc-home .kc-a-activity { order: 8; }
+  .kc-home .kc-a-stack { order: 9; }
   .kc-home .kc-a-favorites { order: 10; }
   .kc-home .kc-a-uses { order: 11; }
   .kc-home .kc-a-facts { order: 12; }
@@ -76,7 +75,59 @@
     }
   }
 
-  @container home (width >= 900px) {
+  /*
+   * Tablet y desktop angosto (600–1199). Arriba, dos columnas: el intro con Fun facts debajo, y al lado la
+   * experiencia ocupando las dos filas, con todos los trabajos abiertos (ExperienceList).
+   * Abajo, mapa + "Writing code since" y "What I use" + favoritos comparten fila, y los
+   * casos de estudio y la actividad van antes del Stack, como en mobile.
+   */
+  @container home (600px <= width < 1200px) {
+    /* La fila de Fun facts se lleva el alto que sobre junto a la experiencia. */
+    .kc-home__col--side {
+      grid-template-rows: auto 1fr;
+    }
+
+    .kc-home .kc-a-intro {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .kc-home .kc-a-facts {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: stretch;
+    }
+
+    .kc-home .kc-a-experience {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .kc-home .kc-a-status { order: 1; }
+    .kc-home .kc-a-weather { order: 2; }
+    .kc-home .kc-a-map { order: 3; grid-column: span 1; }
+    .kc-home .kc-a-since { order: 4; grid-column: span 1; }
+    .kc-home .kc-a-cases { order: 5; }
+    .kc-home .kc-a-activity { order: 6; }
+    .kc-home .kc-a-stack { order: 7; }
+    .kc-home .kc-a-uses { order: 8; grid-column: span 1; }
+    .kc-home .kc-a-favorites { order: 9; grid-column: span 1; }
+  }
+
+  /* Desde 900 hay ancho para que la actividad y el Stack compartan fila. */
+  @container home (900px <= width < 1200px) {
+    .kc-home .kc-a-activity,
+    .kc-home .kc-a-stack {
+      grid-column: span 1;
+    }
+  }
+
+  /*
+   * ≥1200: dos columnas lado a lado, la principal con 4 columnas. Quedan de alto parecido:
+   * la lateral se estira hasta el alto de la principal y el sobrante se lo lleva Fun facts
+   * (la última), con el dato centrado.
+   */
+  @container home (width >= 1200px) {
     .kc-home__layout {
       flex-direction: row;
       align-items: flex-start;
@@ -87,6 +138,7 @@
       flex-direction: column;
       /* Las cards tienen container-type: inline-size; sin stretch medirían 0. */
       align-items: stretch;
+      align-self: stretch;
       flex: 0 1 380px;
       min-width: 340px;
       gap: var(--space-4);
@@ -95,12 +147,11 @@
     .kc-home__col--main {
       flex: 1 1 0;
       min-width: 0;
-    }
-  }
-
-  @container home (width >= 1200px) {
-    .kc-home__col--main {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kc-home__col--side > .kc-a-facts {
+      flex: 1;
     }
 
     .kc-home .kc-a-status,

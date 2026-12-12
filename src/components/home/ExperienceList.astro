@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRightIcon, CaretDownIcon, ReadCvLogoIcon } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRightIcon, CaretDownIcon } from '@phosphor-icons/react/dist/ssr';
 import BentoCard from '../ui/BentoCard.astro';
 import type { Experience } from '../../content/types';
 import { useTranslations, type Locale } from '../../i18n/ui';
@@ -8,11 +8,10 @@ import { useTranslations, type Locale } from '../../i18n/ui';
 interface Props {
   locale: Locale;
   items: Experience[];
-  cvUrl: string;
   class?: string;
 }
 
-const { locale, items, cvUrl, class: className } = Astro.props;
+const { locale, items, class: className } = Astro.props;
 const t = useTranslations(locale);
 
 /** "Now", "Hoy", "Present"…: el trabajo actual, que lleva la insignia. */
@@ -23,7 +22,7 @@ const startYears = items.map((job) => Number(job.start.match(/\d{4}/)?.[0])).fil
 const years = startYears.length > 0 ? new Date().getFullYear() - Math.min(...startYears) : 0;
 ---
 
-<BentoCard as="section" class:list={['gap-4', className]} aria-labelledby="experience-title">
+<BentoCard as="section" class:list={['gap-4', className]} aria-labelledby="experience-title" data-experience>
   <div class="flex items-end justify-between gap-3">
     <h2 id="experience-title" class="font-mono text-label text-ink-muted uppercase">{t('experience.title')}</h2>
     {
@@ -40,7 +39,7 @@ const years = startYears.length > 0 ? new Date().getFullYear() - Math.min(...sta
       items.map((job) => {
         const current = isCurrent(job.end);
         return (
-          <details class="kc-job" open={job.open}>
+          <details class="kc-job" open={job.open} data-default-open={job.open ? '' : undefined}>
             <summary class="kc-job__summary">
               <span class:list={['kc-job__logo', current && 'kc-job__logo--current']}>
                 {job.logo ? (
@@ -78,13 +77,50 @@ const years = startYears.length > 0 ? new Date().getFullYear() - Math.min(...sta
       })
     }
   </div>
-  <a href={cvUrl} class="kc-btn kc-exp__cv">
-    <ReadCvLogoIcon size={16} aria-hidden="true" />
-    {t('experience.fullCv')}
-  </a>
 </BentoCard>
 
+<script>
+  /*
+   * Desde tablet (la home con 600px o más, como los container queries de home.css) todos
+   * los trabajos quedan abiertos y no se pueden cerrar: así la card llena su espacio en el
+   * layout. En mobile vuelve cada uno a como venía.
+   */
+  const home = document.querySelector<HTMLElement>('.kc-home');
+  const card = document.querySelector<HTMLElement>('[data-experience]');
+
+  if (home && card) {
+    const jobs = [...card.querySelectorAll<HTMLDetailsElement>('details.kc-job')];
+    let locked = false;
+
+    const apply = (width: number) => {
+      const shouldLock = width >= 600;
+      if (shouldLock === locked) return;
+      locked = shouldLock;
+      card.toggleAttribute('data-locked', locked);
+      for (const job of jobs) job.open = locked || job.hasAttribute('data-default-open');
+    };
+
+    // Mientras está bloqueada, el summary no cierra el trabajo (ni con mouse ni con teclado).
+    for (const job of jobs) {
+      job.querySelector('summary')?.addEventListener('click', (event) => {
+        if (locked) event.preventDefault();
+      });
+    }
+
+    new ResizeObserver(([entry]) => apply(entry.contentRect.width)).observe(home);
+  }
+</script>
+
 <style is:global>
+  /* Bloqueada (tablet y desktop): sin flecha ni cursor de click. */
+  [data-experience][data-locked] .kc-job__chevron {
+    display: none;
+  }
+
+  [data-experience][data-locked] .kc-job__summary {
+    cursor: default;
+  }
+
   .kc-exp__years {
     display: flex;
     align-items: baseline;
@@ -235,13 +271,6 @@ const years = startYears.length > 0 ? new Date().getFullYear() - Math.min(...sta
     flex: 0 0 auto;
     margin-top: 4px;
     color: var(--amber-ink);
-  }
-
-  .kc-exp__cv {
-    align-self: flex-start;
-    min-height: 40px;
-    padding: 0 14px;
-    font-size: 14px;
   }
 
   /* Expandir con animación de altura donde el navegador lo soporte. */

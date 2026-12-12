@@ -68,10 +68,31 @@ const rows = [groups.slice(0, 1), groups.slice(1)].filter((row) => row.length > 
 </BentoCard>
 
 <style is:global>
-  @container (width >= 380px) {
+  /* Desde 344px, los grupos después del primero van de a dos por fila. */
+  @container (width >= 344px) {
     .kc-stack__split {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /*
+   * Entre 344 y 420px cada media columna mide ~164px: ítems de 52px con 4px entre ellos
+   * para que entren tres. Los nombres largos (TypeScript, 60px) sobresalen un poco del
+   * ítem, pero no tocan al vecino.
+   */
+  @container (344px <= width < 420px) {
+    .kc-stack__split .kc-stack__list {
+      column-gap: 4px;
+    }
+
+    .kc-stack__split .kc-stack__item {
+      width: 52px;
+    }
+
+    .kc-stack__split .kc-stack__tile {
+      width: 44px;
+      height: 44px;
     }
   }
 
@@ -83,10 +104,11 @@ const rows = [groups.slice(0, 1), groups.slice(1)].filter((row) => row.length > 
     line-height: 16px;
   }
 
+  /* 60px por ítem y 6px entre ellos: caben tres en la media columna (≈200px). */
   .kc-stack__list {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 10px 6px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -97,7 +119,7 @@ const rows = [groups.slice(0, 1), groups.slice(1)].filter((row) => row.length > 
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    width: 64px;
+    width: 60px;
   }
 
   /* Tiles sobre el violeta: navy al 25% con íconos y texto blancos (7.6:1). */

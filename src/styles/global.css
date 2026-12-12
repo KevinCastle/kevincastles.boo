@@ -580,7 +580,9 @@
     --deck-drag: 0px;
     display: grid;
     justify-items: center;
-    padding-block: var(--space-2);
+    /* Arriba, aire para el zoom de la portada; abajo, el alto fijo del texto (ver .kc-deck__caption). */
+    padding-top: var(--space-2);
+    padding-bottom: var(--deck-caption, 44px);
     border-radius: var(--radius-sm);
     cursor: grab;
     touch-action: pan-y;
@@ -595,6 +597,7 @@
   }
 
   .kc-deck__slide {
+    position: relative;
     grid-area: 1 / 1;
     width: var(--deck-w);
     transition:
@@ -645,8 +648,19 @@
     }
   }
 
-  /* El texto solo en el del centro; en los lados no se ve ni se puede tabular. */
+  /*
+   * El texto va fuera del flujo, debajo del slide, y no lo agranda: así un título largo en
+   * otro slide no deja espacio vacío bajo el del centro. Puede ser más ancho que la portada,
+   * cada línea en una sola fila; el alto lo reserva el padding de la pista.
+   * Solo se ve el del centro; en los lados no se ve ni se puede tabular.
+   */
   .kc-deck__caption {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    left: 50%;
+    width: max-content;
+    max-width: calc(var(--deck-w) * 2.2);
+    translate: -50% 0;
     transition:
       opacity 200ms var(--ease-standard),
       visibility 0s linear 200ms;
@@ -661,9 +675,11 @@
     transition-delay: 100ms, 0s;
   }
 
+  /* Los botones miden 24px de alto con el punto al medio: se suben para no sumar aire. */
   .kc-deck__dots {
     display: flex;
     justify-content: center;
+    margin-top: calc(var(--space-2) * -1);
   }
 
   /* El punto se ve de 6px, pero el botón mide 24px para que sea fácil de tocar. */
