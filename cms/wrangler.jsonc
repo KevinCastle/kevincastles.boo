@@ -1,7 +1,10 @@
 {
   // CMS hecho con Atril. Los ids se obtienen con los comandos de "Producción" en el README de Atril.
   "name": "kevin-portfolio-cms",
-  "main": "node_modules/atril-cms/src/worker/index.ts",
+  // worker.ts envuelve el de Atril y suma el build diario (triggers.crons).
+  "main": "worker.ts",
+  // Todos los días a las 10:00 UTC (7:00 en Santiago en verano, 6:00 en invierno).
+  "triggers": { "crons": ["0 10 * * *"] },
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["global_fetch_strictly_public"],
   // El esquema de este sitio y sus rutas propias (.atril/ lo arma el comando atril).
