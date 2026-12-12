@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import {
+  DownloadSimpleIcon,
+  EnvelopeSimpleIcon,
+  GithubLogoIcon,
+  LinkedinLogoIcon,
+} from '@phosphor-icons/react/dist/ssr';
+import BentoCard from '../ui/BentoCard.astro';
+import Button from '../ui/Button.astro';
+import avatar from '../../assets/images/avatar.webp';
+import type { Profile } from '../../content/types';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  profile: Profile;
+  class?: string;
+}
+
+const { locale, profile, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BentoCard as="section" class:list={['gap-4', className]} aria-labelledby="intro-title">
+  <Image
+    src={avatar}
+    alt={t('intro.avatarAlt')}
+    width={80}
+    height={80}
+    densities={[1, 2]}
+    loading="eager"
+    fetchpriority="high"
+    class="size-20 rounded-full border-2 border-amber object-cover"
+  />
+  <div class="flex flex-col gap-2">
+    <h1 id="intro-title" class="text-h1">{profile.greeting}</h1>
+    <p class="text-lead text-ink-muted">
+      {
+        profile.summary.map((part) =>
+          part.href ? <a href={part.href}>{part.text}</a> : part.highlight ? <span class="text-ink">{part.text}</span> : part.text,
+        )
+      }
+    </p>
+  </div>
+  <div class="flex gap-2">
+    <Button variant="primary" href={profile.cvUrl} download class="flex-1 whitespace-nowrap">
+      <DownloadSimpleIcon slot="icon" size={18} aria-hidden="true" />
+      {t('intro.downloadCv')}
+    </Button>
+    <Button href={profile.github} external iconOnly aria-label="GitHub">
+      <GithubLogoIcon size={20} aria-hidden="true" />
+    </Button>
+    <Button href={profile.linkedin} external iconOnly aria-label="LinkedIn">
+      <LinkedinLogoIcon size={20} aria-hidden="true" />
+    </Button>
+    <Button href={`mailto:${profile.email}`} iconOnly aria-label="Email">
+      <EnvelopeSimpleIcon size={20} aria-hidden="true" />
+    </Button>
+  </div>
+</BentoCard>

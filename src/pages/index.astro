@@ -1,174 +1,72 @@
 ---
-/*
- * Página temporal: muestra las primitivas del sistema sobre el fondo,
- * en los dos temas, para compararlas con el diseño antes de maquetar la home.
- * Se reemplaza por la home real en el siguiente paso.
- */
-import { Image } from 'astro:assets';
-import { ArrowRightIcon, DownloadSimpleIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
+import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BentoCard from '../components/ui/BentoCard.astro';
-import Button from '../components/ui/Button.astro';
-import Tag from '../components/ui/Tag.astro';
-import ThemeToggle from '../components/islands/ThemeToggle';
-import Carousel from '../components/islands/Carousel';
-import CarouselSlide from '../components/ui/CarouselSlide.astro';
-import logoWhite from '../assets/images/kevcastles-logo-white.png';
-import logoNavy from '../assets/images/kevcastles-logo-navy.png';
+import SiteHeader from '../components/home/SiteHeader.astro';
+import IntroCard from '../components/home/IntroCard.astro';
+import ExperienceList from '../components/home/ExperienceList.astro';
+import FunFacts from '../components/home/FunFacts.astro';
+import StatusTerminal from '../components/home/StatusTerminal.astro';
+import WeatherCard from '../components/home/WeatherCard.astro';
+import MapCard from '../components/home/MapCard.astro';
+import SinceCard from '../components/home/SinceCard.astro';
+import ActivityCard from '../components/home/ActivityCard.astro';
+import CaseStudyCarousel from '../components/home/CaseStudyCarousel.astro';
+import FavoritesCarousel from '../components/home/FavoritesCarousel.astro';
+import UsesCard from '../components/home/UsesCard.astro';
+import StackCard from '../components/home/StackCard.astro';
+import ClosingCTA from '../components/home/ClosingCTA.astro';
+import SiteFooter from '../components/home/SiteFooter.astro';
+import {
+  activity,
+  experience,
+  favorites,
+  funFacts,
+  profile,
+  projects,
+  stack,
+  uses,
+  weather,
+} from '../content/home.mock';
+import { useTranslations, type Locale } from '../i18n/ui';
 
-// Contenido de prueba. En la home real viene de Atril.
-const projects = [
-  {
-    eyebrow: '01 · Atril',
-    title: 'Serverless architecture, DX & AI tooling',
-    summary: 'A tiny headless CMS for custom sites — and the CMS behind this portfolio.',
-    stack: ['Vue 3', 'TypeScript', 'Hono', 'Cloudflare'],
-  },
-  {
-    eyebrow: '02 · Email builder',
-    title: '[What it demonstrates]',
-    summary: '[One line about the email builder]',
-    stack: ['[Stack]'],
-  },
-];
-
-const favorites = [
-  { title: 'Persona 5 Royal', kind: 'Playing' },
-  { title: 'The Stormlight Archive', kind: 'Reading' },
-  { title: 'Sly', kind: 'Warlock, Half-Elf' },
-  { title: '[Title]', kind: '[Watching]' },
-  { title: '[Title]', kind: '[Listening]' },
-  { title: '[Title]', kind: '[Favorite]' },
-];
+const locale: Locale = 'en';
+const t = useTranslations(locale);
 ---
 
-<BaseLayout
-  title="Kevin Castillo — Design system primitives"
-  description="Work in progress: primitives of the portfolio design system."
-  noindex
->
-  <div class="mx-auto flex max-w-page flex-col gap-6 px-8 pt-6 pb-12">
-    <header class="flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-2.5 font-semibold text-ink no-underline">
-        <Image src={logoWhite} alt="" width={30} height={28} densities={[1, 2]} class="hidden object-contain dark:block" />
-        <Image src={logoNavy} alt="" width={30} height={28} densities={[1, 2]} class="block object-contain dark:hidden" />
-        <span>Kevin Castillo</span>
-      </a>
-      <ThemeToggle client:load label="Switch theme" />
-    </header>
+<BaseLayout title={t('meta.title')} description={t('meta.description')} lang={locale}>
+  <div class="mx-auto flex max-w-page flex-col gap-6 px-4 pt-6 pb-12 md:px-8">
+    <SiteHeader locale={locale} name={profile.name} cvUrl={profile.cvUrl} current="home" />
 
-    <main class="grid grid-cols-1 gap-4 md:grid-cols-4">
-      <BentoCard as="section" class="md:col-span-2">
-        <p class="font-mono text-label text-ink-muted uppercase">Glass · static</p>
-        <h2 class="text-h2">BentoCard</h2>
-        <p class="text-body-sm text-ink-muted">
-          Frosted glass over the backdrop. Falls back to a solid surface without backdrop-filter or with reduced
-          transparency.
-        </p>
-      </BentoCard>
-
-      <BentoCard href="#">
-        <p class="font-mono text-label text-ink-muted uppercase">Glass · link</p>
-        <h3 class="text-h3">Clickable card</h3>
-        <p class="text-body-sm text-ink-muted">Lifts 4px on hover.</p>
-      </BentoCard>
-
-      <BentoCard tone="solid">
-        <p class="font-mono text-label text-ink-muted uppercase">Solid</p>
-        <h3 class="text-h3">Long text</h3>
-        <p class="text-body-sm text-ink-muted">For case studies and paragraphs over three lines.</p>
-      </BentoCard>
-
-<BentoCard tone="accent" tvStatic class="md:col-span-2">
-        <Carousel
-          client:visible
-          label="Case studies"
-          prevLabel="Previous project"
-          nextLabel="Next project"
-          positionTemplate="Project {current} of {total}"
-          tone="accent"
-          dots
-        >
-          {
-            projects.map((project, index) => (
-              <CarouselSlide as="article" label={`${index + 1} of ${projects.length}`} class="flex flex-col gap-3">
-                <p class="font-mono text-label uppercase">{project.eyebrow}</p>
-                <h3 class="text-h3">{project.title}</h3>
-                <p class="text-body-sm">{project.summary}</p>
-                <div class="flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => <Tag>{tech}</Tag>)}
-                </div>
-                <div class="mt-1 flex flex-wrap gap-2">
-                  <Button variant="primary" href="#">
-                    Case study
-                    <ArrowRightIcon size={16} aria-hidden="true" />
-                  </Button>
-                  <Button href="#">
-                    <GithubLogoIcon slot="icon" size={16} aria-hidden="true" />
-                    GitHub
-                  </Button>
-                </div>
-              </CarouselSlide>
-            ))
-          }
-        </Carousel>
-      </BentoCard>
-
-      <BentoCard>
-        <p class="font-mono text-label text-ink-muted uppercase">Pixel accent</p>
-        <p class="font-pixel text-feature-md text-amber-ink" aria-hidden="true">2015</p>
-        <p class="text-body-sm text-ink-muted">Writing code since 2015</p>
-      </BentoCard>
-
-      <BentoCard>
-        <p class="font-mono text-label text-ink-muted uppercase">Tags</p>
-        <div class="flex flex-wrap gap-2">
-          <Tag>TypeScript</Tag>
-          <Tag>Vue 3</Tag>
-          <Tag>Astro</Tag>
-          <Tag variant="outline">Side project</Tag>
+    <main class="kc-home flex flex-col gap-6">
+      <div class="kc-home__layout">
+        <div class="kc-home__col kc-home__col--side">
+          <IntroCard locale={locale} profile={profile} class="kc-a-intro" />
+          <ExperienceList locale={locale} items={experience} cvUrl={profile.cvUrl} class="kc-a-experience" />
+          <FunFacts locale={locale} facts={funFacts} class="kc-a-facts" />
         </div>
-      </BentoCard>
 
-      <BentoCard class="md:col-span-2">
-        <Carousel
-          client:visible
-          label="Things I'm into"
-          prevLabel="Previous item"
-          nextLabel="Next item"
-          positionTemplate="Item {current} of {total}"
-          perView="auto"
-        >
-          {
-            favorites.map((item, index) => (
-              <CarouselSlide as="figure" label={`${index + 1} of ${favorites.length}`} class="flex w-30 flex-col gap-1.5">
-                <div class="grid aspect-2/3 place-items-center rounded-sm border border-line bg-surface-raised p-2 text-center text-body-sm text-ink-muted">
-                  Cover
-                </div>
-                <figcaption class="text-body-sm">
-                  <span class="block font-semibold">{item.title}</span>
-                  <span class="text-ink-muted">{item.kind}</span>
-                </figcaption>
-              </CarouselSlide>
-            ))
-          }
-        </Carousel>
-      </BentoCard>
-
-      <BentoCard class="md:col-span-4">
-        <p class="font-mono text-label text-ink-muted uppercase">Buttons</p>
-        <div class="flex flex-wrap gap-3">
-          <Button variant="primary" href="#">
-            <DownloadSimpleIcon slot="icon" size={20} aria-hidden="true" />
-            Download CV
-          </Button>
-          <Button href="#">
-            <GithubLogoIcon slot="icon" size={20} aria-hidden="true" />
-            View on GitHub
-          </Button>
-          <Button>Ghost button</Button>
+        <div class="kc-home__col kc-home__col--main">
+          <StatusTerminal
+            locale={locale}
+            status={profile.status}
+            city="Santiago"
+            timeZone={profile.timeZone}
+            class="kc-a-status"
+          />
+          <WeatherCard locale={locale} weather={weather} city={profile.location} class="kc-a-weather" />
+          <MapCard locale={locale} city={profile.location} class="kc-a-map" />
+          <SinceCard locale={locale} year={profile.codingSince} note={profile.codingSinceNote} class="kc-a-since" />
+          <ActivityCard locale={locale} activity={activity} class="kc-a-activity" />
+          <CaseStudyCarousel locale={locale} projects={projects} class="kc-a-cases" />
+          <FavoritesCarousel locale={locale} items={favorites} class="kc-a-favorites" />
+          <UsesCard locale={locale} hardware={uses.hardware} software={uses.software} class="kc-a-uses" />
+          <StackCard locale={locale} groups={stack} class="kc-a-stack" />
         </div>
-      </BentoCard>
+      </div>
+
+      <ClosingCTA locale={locale} email={profile.email} cvUrl={profile.cvUrl} />
     </main>
+
+    <SiteFooter locale={locale} name={profile.name} />
   </div>
 </BaseLayout>

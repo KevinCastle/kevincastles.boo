@@ -1,0 +1,59 @@
+---
+import { CodeIcon, KeyboardIcon } from '@phosphor-icons/react/dist/ssr';
+import BentoCard from '../ui/BentoCard.astro';
+import type { UsesItem } from '../../content/types';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  hardware: UsesItem[];
+  software: UsesItem[];
+  class?: string;
+}
+
+const { locale, hardware, software, class: className } = Astro.props;
+const t = useTranslations(locale);
+
+const groups = [
+  { id: 'hardware', title: t('uses.hardware'), Icon: KeyboardIcon, items: hardware },
+  { id: 'software', title: t('uses.software'), Icon: CodeIcon, items: software },
+];
+---
+
+<BentoCard as="section" class:list={['gap-3', className]} aria-labelledby="uses-title">
+  <h2 id="uses-title" class="font-mono text-label text-ink-muted uppercase">{t('uses.title')}</h2>
+  <div class="kc-uses">
+    {
+      groups.map(({ id, title, Icon, items }) => (
+        <div>
+          <h3 id={`uses-${id}`} class="mb-1 flex items-center gap-2 font-semibold">
+            <Icon size={16} aria-hidden="true" />
+            {title}
+          </h3>
+          <ul class="text-body-sm" aria-labelledby={`uses-${id}`}>
+            {items.map((item) => (
+              <li class="flex justify-between gap-2 border-t border-glass-border py-2">
+                <span>{item.name}</span>
+                <span class="text-ink-muted">{item.category}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</BentoCard>
+
+<style is:global>
+  .kc-uses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  @container (width < 360px) {
+    .kc-uses {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

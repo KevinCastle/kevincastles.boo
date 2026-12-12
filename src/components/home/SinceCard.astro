@@ -1,0 +1,52 @@
+---
+import BentoCard from '../ui/BentoCard.astro';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  year: number;
+  note: string;
+  class?: string;
+}
+
+const { locale, year, note, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<!-- La pixel de acento de la vista: una sola. El año es texto real para lectores e indexación. -->
+<BentoCard as="section" class:list={['kc-since justify-between', className]} aria-labelledby="since-title">
+  <h2 id="since-title" class="font-mono text-label text-ink-muted uppercase">{t('since.title')}</h2>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <p class="kc-since__year font-pixel text-amber-ink">{year}</p>
+    <p class="kc-since__note text-body-sm text-ink-muted">{note}</p>
+  </div>
+</BentoCard>
+
+<style is:global>
+  .kc-since {
+    min-height: 200px;
+  }
+
+  /* El tamaño sigue al ancho de la card (container query de BentoCard). */
+  .kc-since__year {
+    font-size: 56px;
+    line-height: 60px;
+  }
+
+  .kc-since__note {
+    max-width: 200px;
+  }
+
+  @container (width < 300px) {
+    .kc-since__note {
+      display: none;
+    }
+  }
+
+  @container (width >= 380px) {
+    .kc-since__year {
+      font-size: 96px;
+      line-height: 96px;
+    }
+  }
+</style>

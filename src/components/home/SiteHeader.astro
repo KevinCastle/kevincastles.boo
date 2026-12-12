@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import { TranslateIcon } from '@phosphor-icons/react/dist/ssr';
+import ThemeToggle from '../islands/ThemeToggle';
+import logoWhite from '../../assets/images/kevcastles-logo-white.png';
+import logoNavy from '../../assets/images/kevcastles-logo-navy.png';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  name: string;
+  cvUrl: string;
+  current: 'home' | 'projects';
+}
+
+const { locale, name, cvUrl, current } = Astro.props;
+const t = useTranslations(locale);
+
+const homeHref = locale === 'en' ? '/' : '/es/';
+const otherLocale: Locale = locale === 'en' ? 'es' : 'en';
+const otherHref = otherLocale === 'en' ? '/' : '/es/';
+
+const links = [
+  { key: 'home', label: t('nav.home'), href: homeHref },
+  // La página de proyectos todavía no existe: por ahora lleva al carrusel de la home.
+  { key: 'projects', label: t('nav.projects'), href: `${homeHref}#case-studies` },
+  { key: 'cv', label: t('nav.cv'), href: cvUrl },
+] as const;
+---
+
+<header class="kc-header">
+  <a href={homeHref} class="kc-header__brand">
+    <Image src={logoWhite} alt="" width={30} height={28} densities={[1, 2]} class="hidden object-contain dark:block" />
+    <Image src={logoNavy} alt="" width={30} height={28} densities={[1, 2]} class="block object-contain dark:hidden" />
+    <span>{name}</span>
+  </a>
+
+  <nav class="kc-header__nav kc-glass kc-pill" aria-label={t('nav.label')}>
+    {
+      links.map((link) => (
+        <a href={link.href} class="kc-nav-link" aria-current={link.key === current ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="kc-header__actions">
+    <a
+      href={otherHref}
+      hreflang={otherLocale}
+      lang={otherLocale}
+      class="kc-glass kc-header__lang"
+      aria-label={t('lang.switch')}
+    >
+      <TranslateIcon size={18} aria-hidden="true" />
+      {otherLocale.toUpperCase()}
+    </a>
+    <ThemeToggle client:load label={t('theme.switch')} />
+  </div>
+</header>
+
+<style is:global>
+  .kc-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand actions'
+      'nav nav';
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  @media (width >= 768px) {
+    .kc-header {
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-areas: 'brand nav actions';
+    }
+  }
+
+  .kc-header__brand {
+    grid-area: brand;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .kc-header__nav {
+    grid-area: nav;
+    justify-self: center;
+    display: flex;
+    gap: var(--space-1);
+    padding: 6px;
+  }
+
+  .kc-nav-link {
+    padding: 12px 18px;
+    border-radius: var(--radius-full);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 20px;
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .kc-nav-link:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .kc-nav-link[aria-current='page'] {
+    background: var(--amber);
+    color: var(--on-amber);
+    font-weight: 600;
+  }
+
+  .kc-header__actions {
+    grid-area: actions;
+    justify-self: end;
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .kc-header__lang {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 44px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-full);
+    color: var(--ink);
+    font: 600 14px/1 var(--font-mono);
+    text-decoration: none;
+  }
+</style>

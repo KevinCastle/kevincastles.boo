@@ -1,0 +1,68 @@
+---
+import { ArrowRightIcon, GithubLogoIcon } from '@phosphor-icons/react/dist/ssr';
+import BentoCard from '../ui/BentoCard.astro';
+import Button from '../ui/Button.astro';
+import Tag from '../ui/Tag.astro';
+import CarouselSlide from '../ui/CarouselSlide.astro';
+import Carousel from '../islands/Carousel';
+import type { Project } from '../../content/types';
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { formatPosition } from '../../lib/carousel';
+
+interface Props {
+  locale: Locale;
+  projects: Project[];
+  class?: string;
+}
+
+const { locale, projects, class: className } = Astro.props;
+const t = useTranslations(locale);
+const projectsBase = locale === 'en' ? '/projects' : '/es/projects';
+---
+
+<BentoCard tone="accent" tvStatic class:list={['scroll-mt-6', className]} id="case-studies">
+  <Carousel
+    client:visible
+    label={t('caseStudies.title')}
+    prevLabel={t('caseStudies.prev')}
+    nextLabel={t('caseStudies.next')}
+    positionTemplate={t('caseStudies.position')}
+    tone="accent"
+    dots
+  >
+    {
+      projects.map((project, index) => (
+        <CarouselSlide
+          as="article"
+          label={formatPosition(t('slide.position'), index + 1, projects.length)}
+          class="flex flex-col gap-3"
+        >
+          <p class="font-mono text-label uppercase">
+            {String(index + 1).padStart(2, '0')} · {project.name}
+          </p>
+          <h3 class="text-h3">{project.skillsTitle}</h3>
+          <p class="text-body-sm">{project.summary}</p>
+          <ul class="flex flex-wrap gap-1.5" aria-label="Stack">
+            {project.stack.map((tech) => (
+              <li>
+                <Tag>{tech}</Tag>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-1 flex flex-wrap gap-2">
+            <Button variant="primary" href={`${projectsBase}/${project.slug}`}>
+              {t('caseStudies.cta')}
+              <span class="sr-only">: {project.name}</span>
+              <ArrowRightIcon size={16} aria-hidden="true" />
+            </Button>
+            <Button href={project.repoUrl} external>
+              <GithubLogoIcon slot="icon" size={16} aria-hidden="true" />
+              GitHub
+              <span class="sr-only">: {project.name}</span>
+            </Button>
+          </div>
+        </CarouselSlide>
+      ))
+    }
+  </Carousel>
+</BentoCard>

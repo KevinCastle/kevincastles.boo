@@ -11,6 +11,8 @@ interface Props {
   external?: boolean;
   download?: boolean | string;
   type?: 'button' | 'submit' | 'reset';
+  /** Botón cuadrado de solo ícono: necesita aria-label. */
+  iconOnly?: boolean;
   /** Obligatorio si el botón es solo un ícono. */
   'aria-label'?: string;
   class?: string;
@@ -23,11 +25,12 @@ const {
   external = false,
   download,
   type = 'button',
+  iconOnly = false,
   class: className,
   ...rest
 } = Astro.props;
 
-const classes = ['kc-btn', variant === 'primary' && 'kc-btn--primary', className];
+const classes = ['kc-btn', variant === 'primary' && 'kc-btn--primary', iconOnly && 'kc-btn--icon', className];
 
 const anchorProps: HTMLAttributes<'a'> = {
   href,

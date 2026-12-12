@@ -1,0 +1,16 @@
+---
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  name: string;
+}
+
+const { locale, name } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<footer class="flex flex-wrap justify-between gap-4 pt-2 text-body-sm text-ink-muted">
+  <span>{t('footer.builtBy')} {name}</span>
+  <span>{t('footer.content')} <a href="https://github.com/KevinCastle/atril">Atril</a></span>
+</footer>

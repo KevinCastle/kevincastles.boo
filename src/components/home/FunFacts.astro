@@ -1,0 +1,20 @@
+---
+import BentoCard from '../ui/BentoCard.astro';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  facts: string[];
+  class?: string;
+}
+
+const { locale, facts, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BentoCard as="section" class:list={['gap-3', className]} aria-labelledby="fun-facts-title">
+  <h2 id="fun-facts-title" class="font-mono text-label text-ink-muted uppercase">{t('funFacts.title')}</h2>
+  <ul class="flex list-disc flex-col gap-1 pl-5 text-body">
+    {facts.map((fact) => <li>{fact}</li>)}
+  </ul>
+</BentoCard>

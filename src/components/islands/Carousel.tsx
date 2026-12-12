@@ -145,7 +145,7 @@ export default function Carousel({
       onKeyDown={onKeyDown}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="kc-carousel__heading font-mono text-label uppercase">{heading}</p>
+        <h2 className="kc-carousel__heading font-mono text-label uppercase">{heading}</h2>
         {/* Reservan su espacio antes de hidratar (invisible) para que el layout no salte. */}
         <div
           className={`kc-carousel__controls flex gap-1.5${enhanced ? '' : ' invisible'}`}

@@ -1,0 +1,103 @@
+---
+import { ArrowRightIcon, CaretDownIcon } from '@phosphor-icons/react/dist/ssr';
+import BentoCard from '../ui/BentoCard.astro';
+import type { Experience } from '../../content/types';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  items: Experience[];
+  cvUrl: string;
+  class?: string;
+}
+
+const { locale, items, cvUrl, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BentoCard as="section" class:list={['gap-3', className]} aria-labelledby="experience-title">
+  <h2 id="experience-title" class="font-mono text-label text-ink-muted uppercase">{t('experience.title')}</h2>
+  {
+    items.map((job) => (
+      <details class="kc-job" open={job.open}>
+        <summary class="kc-job__summary">
+          <span class="flex items-baseline justify-between gap-2">
+            <span class="text-h3">{job.company}</span>
+            <span class="flex items-center gap-2 text-body-sm text-ink-muted">
+              {job.start} — {job.end}
+              <CaretDownIcon size={14} aria-hidden="true" className="kc-job__chevron" />
+            </span>
+          </span>
+          <span class="text-body-sm text-amber-ink">{job.role}</span>
+        </summary>
+        <ul class="kc-job__list text-body-sm text-ink-muted">
+          {job.achievements.map((achievement) => (
+            <li>{achievement}</li>
+          ))}
+        </ul>
+      </details>
+    ))
+  }
+  <a href={cvUrl} class="inline-flex w-fit items-center gap-1.5 py-2.5 text-body-sm">
+    {t('experience.fullCv')}
+    <ArrowRightIcon size={14} aria-hidden="true" />
+  </a>
+</BentoCard>
+
+<style is:global>
+  .kc-job {
+    border-top: 1px solid var(--glass-border);
+    padding-top: var(--space-3);
+    interpolate-size: allow-keywords;
+  }
+
+  .kc-job__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+  }
+
+  .kc-job__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .kc-job__chevron {
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  .kc-job[open] .kc-job__chevron {
+    transform: rotate(180deg);
+  }
+
+  .kc-job__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: var(--space-2);
+    padding-left: 18px;
+    list-style: disc;
+  }
+
+  /* Expandir con animación de altura donde el navegador lo soporte. */
+  .kc-job::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--duration-base) var(--ease-standard),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+
+  .kc-job[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kc-job__chevron,
+    .kc-job::details-content {
+      transition: none;
+    }
+  }
+</style>

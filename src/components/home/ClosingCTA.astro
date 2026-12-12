@@ -1,0 +1,60 @@
+---
+import { DownloadSimpleIcon, EnvelopeSimpleIcon } from '@phosphor-icons/react/dist/ssr';
+import Button from '../ui/Button.astro';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  email: string;
+  cvUrl: string;
+}
+
+const { locale, email, cvUrl } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="kc-cta kc-glass kc-pill" aria-labelledby="cta-title">
+  <div class="flex flex-col gap-0.5">
+    <h2 id="cta-title" class="text-h2">{t('cta.title')}</h2>
+    <p class="text-body text-ink-muted">{t('cta.body')}</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <Button variant="primary" href={`mailto:${email}`} class="kc-cta__btn">
+      <EnvelopeSimpleIcon slot="icon" size={18} aria-hidden="true" />
+      {t('cta.contact')}
+    </Button>
+    <Button href={cvUrl} download class="kc-cta__btn">
+      <DownloadSimpleIcon slot="icon" size={18} aria-hidden="true" />
+      {t('intro.downloadCv')}
+    </Button>
+  </div>
+</section>
+
+<style is:global>
+  .kc-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-5) var(--space-5) 36px;
+  }
+
+  .kc-cta__btn {
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--radius-full);
+  }
+
+  /* En pantallas chicas la píldora sería una cápsula muy alta: pasa a card. */
+  @media (width < 600px) {
+    .kc-cta {
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+    }
+
+    .kc-cta__btn {
+      flex: 1;
+    }
+  }
+</style>

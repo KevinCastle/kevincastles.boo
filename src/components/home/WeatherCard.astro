@@ -1,0 +1,29 @@
+---
+import { SunIcon } from '@phosphor-icons/react/dist/ssr';
+import BentoCard from '../ui/BentoCard.astro';
+import type { Weather } from '../../content/types';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  weather: Weather;
+  city: string;
+  class?: string;
+}
+
+const { locale, weather, city, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BentoCard as="section" class:list={['min-h-44 justify-between', className]} aria-labelledby="weather-title">
+  <h2 id="weather-title" class="font-mono text-label text-ink-muted uppercase">
+    {t('weather.title')}<span class="sr-only"> {t('weather.in')} {city}</span>
+  </h2>
+  <div class="flex items-end justify-between gap-2">
+    <div>
+      <p class="text-h1">{weather.temperature}°C</p>
+      <p class="text-body-sm text-ink-muted">{weather.description}</p>
+    </div>
+    <SunIcon size={40} aria-hidden="true" className="text-amber-ink" />
+  </div>
+</BentoCard>

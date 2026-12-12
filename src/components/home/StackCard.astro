@@ -1,0 +1,37 @@
+---
+import BentoCard from '../ui/BentoCard.astro';
+import Tag from '../ui/Tag.astro';
+import type { StackGroup } from '../../content/types';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  groups: StackGroup[];
+  class?: string;
+}
+
+const { locale, groups, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BentoCard as="section" class:list={['gap-3.5', className]} aria-labelledby="stack-title">
+  <h2 id="stack-title" class="font-mono text-label text-ink-muted uppercase">{t('stack.title')}</h2>
+  <div class="flex flex-col gap-3.5">
+    {
+      groups.map((group, index) => (
+        <div class="flex flex-col gap-2">
+          <h3 id={`stack-${index}`} class="text-body-sm text-ink-muted">
+            {group.name}
+          </h3>
+          <ul class="flex flex-wrap gap-2" aria-labelledby={`stack-${index}`}>
+            {group.items.map((item) => (
+              <li>
+                <Tag>{item}</Tag>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</BentoCard>

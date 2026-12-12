@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import BentoCard from '../ui/BentoCard.astro';
+import CarouselSlide from '../ui/CarouselSlide.astro';
+import Carousel from '../islands/Carousel';
+import type { Favorite } from '../../content/types';
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { formatPosition } from '../../lib/carousel';
+
+interface Props {
+  locale: Locale;
+  items: Favorite[];
+  class?: string;
+}
+
+const { locale, items, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BentoCard class:list={['min-h-70', className]}>
+  <Carousel
+    client:visible
+    label={t('favorites.title')}
+    prevLabel={t('favorites.prev')}
+    nextLabel={t('favorites.next')}
+    positionTemplate={t('favorites.position')}
+    perView="auto"
+  >
+    {
+      items.map((item, index) => (
+        <CarouselSlide
+          as="figure"
+          label={formatPosition(t('slide.position'), index + 1, items.length)}
+          class="flex w-30 flex-col gap-1.5"
+        >
+          {item.image ? (
+            <Image
+              src={item.image}
+              alt=""
+              width={120}
+              height={180}
+              densities={[1, 2]}
+              class="aspect-2/3 w-full rounded-sm border border-line object-cover"
+            />
+          ) : (
+            <div class="grid aspect-2/3 place-items-center rounded-sm border border-line bg-surface-raised p-2 text-center text-body-sm text-ink-muted" aria-hidden="true">
+              {item.title} {t('favorites.cover')}
+            </div>
+          )}
+          <figcaption class="text-body-sm">
+            {item.href ? <a href={item.href} class="block font-semibold">{item.title}</a> : <span class="block font-semibold">{item.title}</span>}
+            <span class="text-ink-muted">{item.kind}</span>
+          </figcaption>
+        </CarouselSlide>
+      ))
+    }
+  </Carousel>
+</BentoCard>

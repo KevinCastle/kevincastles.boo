@@ -1,0 +1,82 @@
+---
+import LocalTime from '../islands/LocalTime';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  status: string;
+  city: string;
+  timeZone: string;
+  class?: string;
+}
+
+const { locale, status, city, timeZone, class: className } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<!-- La terminal siempre es oscura: data-theme="dark" reaplica los tokens del tema dark. -->
+<section class:list={['kc-term', className]} data-theme="dark" aria-label={t('status.label')}>
+  <div class="kc-term__bar" aria-hidden="true">
+    <span class="kc-term__light"></span>
+    <span class="kc-term__light"></span>
+    <span class="kc-term__light"></span>
+    <span class="ml-1.5 text-ink-muted">status.sh</span>
+  </div>
+  <div class="flex flex-col gap-0.5 px-4 pt-3.5 pb-4">
+    <span class="text-ink-muted"><span class="text-amber" aria-hidden="true">$</span> status</span>
+    <span class="font-semibold">{status}</span>
+    <span class="mt-1.5 text-ink-muted"><span class="text-amber" aria-hidden="true">$</span> date</span>
+    <span><LocalTime client:idle timeZone={timeZone} /> · {city} <span class="kc-term__cursor" aria-hidden="true"></span></span>
+  </div>
+</section>
+
+<style is:global>
+  .kc-term {
+    display: flex;
+    flex-direction: column;
+    min-height: 176px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-sunken);
+    color: var(--ink);
+    font: 400 13px/20px var(--font-mono);
+  }
+
+  .kc-term__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+
+  .kc-term__light {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-full);
+    background: var(--line);
+  }
+
+  .kc-term__cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    vertical-align: -2px;
+    background: var(--amber);
+    animation: kc-blink 1s steps(1) infinite;
+  }
+
+  @keyframes kc-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kc-term__cursor {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,112 @@
+/*
+ * Layout de la home. Se adapta al ancho del contenedor (container queries),
+ * según la sección "Responsive" del sistema de diseño:
+ *   < 600     una columna (dos para clima + 2015), en el orden del mockup mobile
+ *   600–899   la columna izquierda arriba, grilla de 2 columnas
+ *   900–1199  columna izquierda al costado, grilla de 2 columnas
+ *   ≥ 1200    columna izquierda al costado, grilla de 4 columnas
+ */
+/* Repite el orden de capas de global.css: si este archivo se carga antes, no debe cambiarlo. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .kc-home {
+    container: home / inline-size;
+  }
+
+  /* < 600: una sola grilla. Las columnas desaparecen (display: contents) y el orden lo da `order`. */
+  .kc-home__layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .kc-home__col {
+    display: contents;
+  }
+
+  .kc-home__layout > * > * {
+    grid-column: span 2;
+  }
+
+  .kc-home .kc-a-intro { order: 1; }
+  .kc-home .kc-a-status { order: 2; }
+  .kc-home .kc-a-weather { order: 3; grid-column: span 1; }
+  .kc-home .kc-a-since { order: 4; grid-column: span 1; }
+  .kc-home .kc-a-cases { order: 5; }
+  .kc-home .kc-a-experience { order: 6; }
+  .kc-home .kc-a-activity { order: 7; }
+  .kc-home .kc-a-favorites { order: 8; }
+  .kc-home .kc-a-stack { order: 9; }
+  .kc-home .kc-a-uses { order: 10; }
+  .kc-home .kc-a-facts { order: 11; }
+  /* El mockup mobile no lleva mapa. */
+  .kc-home .kc-a-map { display: none; }
+
+  @container home (width >= 600px) {
+    .kc-home__layout {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kc-home__col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .kc-home__col--main {
+      align-items: stretch;
+    }
+
+    .kc-home .kc-home__col > * {
+      order: 0;
+      grid-column: span 2;
+    }
+
+    .kc-home .kc-a-intro,
+    .kc-home .kc-a-experience,
+    .kc-home .kc-a-status,
+    .kc-home .kc-a-weather {
+      grid-column: span 1;
+    }
+
+    .kc-home .kc-a-map {
+      display: flex;
+    }
+  }
+
+  @container home (width >= 900px) {
+    .kc-home__layout {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    .kc-home__col--side {
+      display: flex;
+      flex-direction: column;
+      /* Las cards tienen container-type: inline-size; sin stretch medirían 0. */
+      align-items: stretch;
+      flex: 0 1 380px;
+      min-width: 340px;
+      gap: var(--space-4);
+    }
+
+    .kc-home__col--main {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  @container home (width >= 1200px) {
+    .kc-home__col--main {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kc-home .kc-a-status,
+    .kc-home .kc-a-weather {
+      grid-column: span 1;
+    }
+  }
+}
