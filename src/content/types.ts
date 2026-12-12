@@ -30,6 +30,8 @@ export interface Profile {
 
 export interface Experience {
   company: string;
+  /** Logo de la empresa: una imagen local o la URL de una subida a Atril. Sin logo, va la inicial. */
+  logo?: ImageMetadata | string;
   role: string;
   start: string;
   end: string;

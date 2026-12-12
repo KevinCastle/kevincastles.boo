@@ -63,7 +63,14 @@ const activity = (await fetchContributionActivity(profile.githubLogin, GITHUB_TO
         </div>
       </div>
 
-      <ClosingCTA locale={locale} email={profile.email} cvUrl={profile.cvUrl} />
+      <ClosingCTA
+        locale={locale}
+        email={profile.email}
+        cvUrl={profile.cvUrl}
+        linkedin={profile.linkedin}
+        location={profile.location}
+        timeZone={profile.timeZone}
+      />
     </main>
 
     <SiteFooter locale={locale} name={profile.name} />

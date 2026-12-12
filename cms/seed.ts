@@ -30,7 +30,7 @@ export default {
     {
       company: 'Zapping',
       role: t('Frontend Engineer', 'Ingeniero Frontend'),
-      start: '2024',
+      start: t('Aug 2024', 'ago 2024'),
       end: t('Now', 'Hoy'),
       open: true,
       achievements: [
@@ -57,8 +57,8 @@ export default {
     {
       company: 'Modyo',
       role: t('Frontend Developer', 'Desarrollador Frontend'),
-      start: '2020',
-      end: t('2024', '2024'),
+      start: t('Oct 2020', 'oct 2020'),
+      end: t('Aug 2024', 'ago 2024'),
       open: false,
       achievements: [
         {

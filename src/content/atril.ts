@@ -74,6 +74,7 @@ interface AtrilProfile {
 
 interface AtrilExperience {
   company: string;
+  logo?: AtrilImage | null;
   role: string;
   start: string;
   end: string;
@@ -142,6 +143,7 @@ async function load(base: string, locale: Locale): Promise<HomeContent> {
     },
     experience: experience.map(({ data: e }) => ({
       company: e.company,
+      ...(e.logo ? { logo: e.logo.url } : {}),
       role: e.role,
       start: e.start,
       end: e.end,

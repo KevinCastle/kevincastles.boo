@@ -43,7 +43,7 @@ export const experience: Experience[] = [
   {
     company: 'Zapping',
     role: 'Frontend Engineer',
-    start: '2024',
+    start: 'Aug 2024',
     end: 'Now',
     open: true,
     achievements: [
@@ -55,8 +55,8 @@ export const experience: Experience[] = [
   {
     company: 'Modyo',
     role: 'Frontend Developer',
-    start: '2020',
-    end: '2024',
+    start: 'Oct 2020',
+    end: 'Aug 2024',
     open: false,
     achievements: [
       'Built public websites for fintech clients, with a focus on accessibility and technical SEO.',

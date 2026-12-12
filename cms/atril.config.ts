@@ -43,9 +43,10 @@ export default defineConfig({
       description: 'En el orden en que aparecen: la más reciente primero.',
       fields: {
         company: f.text({ label: 'Empresa', required: true, localized: false }),
+        logo: f.image({ label: 'Logo', help: 'Cuadrado. Sin logo se muestra la inicial de la empresa.' }),
         role: f.text({ label: 'Cargo', required: true }),
-        start: f.text({ label: 'Desde', required: true, localized: false, placeholder: '2024' }),
-        end: f.text({ label: 'Hasta', required: true, placeholder: 'Now', help: 'Un año, o "Now" / "Hoy".' }),
+        start: f.text({ label: 'Desde', required: true, placeholder: 'Aug 2024', help: 'Mes y año.' }),
+        end: f.text({ label: 'Hasta', required: true, placeholder: 'Now', help: 'Mes y año, o "Now" / "Hoy" si es el trabajo actual.' }),
         open: f.boolean({ label: 'Mostrar abierta al cargar la página' }),
         achievements: f.list({
           label: 'Logros',

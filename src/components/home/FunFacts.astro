@@ -13,7 +13,7 @@ const { locale, facts, class: className } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<BentoCard as="section" class:list={['kc-facts-card', className]} aria-labelledby="fun-facts-title">
+<BentoCard as="section" class:list={[className]} aria-labelledby="fun-facts-title">
   <FunFactsIsland
     client:visible
     facts={facts}
@@ -24,10 +24,6 @@ const t = useTranslations(locale);
 </BentoCard>
 
 <style is:global>
-  .kc-facts-card {
-    min-height: 200px;
-  }
-
   .kc-facts {
     display: flex;
     flex: 1;
