@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import BentoCard from '../ui/BentoCard.astro';
-import CarouselSlide from '../ui/CarouselSlide.astro';
-import Carousel from '../islands/Carousel';
+import Deck from '../islands/Deck';
 import type { Favorite } from '../../content/types';
 import { useTranslations, type Locale } from '../../i18n/ui';
 import { formatPosition } from '../../lib/carousel';
+import { deckPosition } from '../../lib/deck';
 
 interface Props {
   locale: Locale;
@@ -17,83 +17,84 @@ const { locale, items, class: className } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<BentoCard class:list={['kc-favorites', className]}>
-  <Carousel
+<!-- La card no crece con el mouse: lo hace la portada del centro (la inclinación al click queda). -->
+<BentoCard class:list={['kc-favorites', className]} tiltZoom={false}>
+  <Deck
     client:visible
     label={t('favorites.title')}
-    prevLabel={t('favorites.prev')}
-    nextLabel={t('favorites.next')}
+    hint={t('favorites.drag')}
     positionTemplate={t('favorites.position')}
-    perView="auto"
-    controls="drag"
-    dragHint={t('favorites.drag')}
-    trackLabel={t('favorites.scroll')}
-    dots
+    showTemplate={t('favorites.show')}
+    stageLabel={t('favorites.scroll')}
+    total={items.length}
   >
     {
-      items.map((item, index) => (
-        <CarouselSlide
-          as="figure"
-          label={formatPosition(t('slide.position'), index + 1, items.length)}
-          class="kc-favorites__item"
-        >
-          {typeof item.image === 'string' ? (
-            // Portada subida a Atril: ya viene achicada, se usa tal cual.
-            <img
-              src={item.image}
-              alt=""
-              width={132}
-              height={198}
-              loading="lazy"
-              decoding="async"
-              draggable="false"
-              class="kc-favorites__cover"
-            />
-          ) : item.image ? (
-            <Image
-              src={item.image}
-              alt=""
-              width={132}
-              height={198}
-              densities={[1, 2]}
-              draggable="false"
-              class="kc-favorites__cover"
-            />
-          ) : (
-            <div class="kc-favorites__cover kc-favorites__cover--empty" aria-hidden="true">
-              {item.title} {t('favorites.cover')}
-            </div>
-          )}
-          <figcaption class="kc-favorites__caption">
-            {item.href ? (
-              <a href={item.href} class="block font-semibold">
-                {item.title}
-              </a>
+      items.map((item, index) => {
+        // Posición inicial, para que el mazo ya esté armado antes de hidratar.
+        const position = deckPosition(index, 0, items.length);
+        return (
+          <figure
+            class="kc-deck__slide kc-favorites__item"
+            data-deck-slide
+            data-deck-pos={position}
+            aria-hidden={position === 'center' ? undefined : 'true'}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={formatPosition(t('slide.position'), index + 1, items.length)}
+          >
+            {typeof item.image === 'string' ? (
+              // Portada subida a Atril: ya viene achicada, se usa tal cual.
+              <img
+                src={item.image}
+                alt=""
+                width={132}
+                height={198}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                class="kc-favorites__cover"
+              />
+            ) : item.image ? (
+              <Image
+                src={item.image}
+                alt=""
+                width={132}
+                height={198}
+                densities={[1, 2]}
+                draggable="false"
+                class="kc-favorites__cover"
+              />
             ) : (
-              <span class="block font-semibold">{item.title}</span>
+              <div class="kc-favorites__cover kc-favorites__cover--empty" aria-hidden="true">
+                {item.title} {t('favorites.cover')}
+              </div>
             )}
-            <span class="text-ink-muted">{item.kind}</span>
-          </figcaption>
-        </CarouselSlide>
-      ))
+            <figcaption class="kc-deck__caption kc-favorites__caption">
+              {item.href ? (
+                <a href={item.href} class="block font-semibold">
+                  {item.title}
+                </a>
+              ) : (
+                <span class="block font-semibold">{item.title}</span>
+              )}
+              <span class="text-ink-muted">{item.kind}</span>
+            </figcaption>
+          </figure>
+        );
+      })
     }
-  </Carousel>
+  </Deck>
 </BentoCard>
 
 <style is:global>
-  /* La pista llega hasta los bordes de la card; el título y los puntos mantienen el margen. */
   .kc-favorites {
-    --kc-favorites-inset: var(--space-5);
-    padding-inline: 0;
+    --deck-w: 118px;
   }
 
-  .kc-favorites .kc-carousel__header {
-    padding-inline: var(--kc-favorites-inset);
-  }
-
-  .kc-favorites .kc-carousel__track {
-    padding: 4px var(--kc-favorites-inset) 8px;
-    scroll-padding-inline: var(--kc-favorites-inset);
+  @container (width >= 380px) {
+    .kc-favorites {
+      --deck-w: 132px;
+    }
   }
 
   .kc-favorites__item {
@@ -101,13 +102,8 @@ const t = useTranslations(locale);
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    width: 118px;
-  }
-
-  @container (width >= 380px) {
-    .kc-favorites__item {
-      width: 132px;
-    }
+    /* Gira alrededor del centro de la portada, no del conjunto con el texto. */
+    transform-origin: 50% calc(var(--deck-w) * 0.75);
   }
 
   .kc-favorites__cover {
@@ -117,6 +113,9 @@ const t = useTranslations(locale);
     border-radius: 12px;
     box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
     object-fit: cover;
+    transition:
+      scale var(--duration-base) cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow var(--duration-base) var(--ease-standard);
   }
 
   .kc-favorites__cover--empty {
@@ -133,5 +132,13 @@ const t = useTranslations(locale);
     font-size: 13px;
     line-height: 18px;
     text-align: center;
+  }
+
+  /* Zoom de la portada del centro bajo el mouse. Mientras se arrastra, nada crece. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .kc-deck__stage:not([data-dragging]) .kc-favorites__item[data-deck-pos="center"]:hover .kc-favorites__cover {
+      scale: 1.05;
+      box-shadow: 0 18px 36px rgb(0 0 0 / 0.45);
+    }
   }
 </style>

@@ -8,7 +8,8 @@
  *   soltar vuelve con un pequeño rebote. Para cards con botones, links o carruseles.
  *
  * `data-tilt` sin valor elige solo: press si la card tiene controles, follow si no.
- * `data-tilt="follow"` o `data-tilt="press"` lo fija.
+ * `data-tilt="follow"` o `data-tilt="press"` lo fija. `data-tilt-zoom="off"` quita el
+ * crecimiento al pasar el mouse (la inclinación queda), para cards cuyo contenido hace su propio zoom.
  *
  * Todo se mueve con un resorte (posición, velocidad, rigidez y amortiguación); cada
  * gesto usa uno distinto, y el de soltar es el único con poca amortiguación, que es
@@ -44,7 +45,7 @@ const INTERACTIVE = `${CONTROLS}, astro-island`;
  * Donde un click inclina la card en modo press: los controles, y las slides de los
  * carruseles, que se tocan en cualquier punto (p. ej. las portadas de favoritos).
  */
-const PRESS_TARGETS = `${CONTROLS}, [data-carousel-slide]`;
+const PRESS_TARGETS = `${CONTROLS}, [data-carousel-slide], [data-deck-slide]`;
 
 interface Axis {
   value: number;
@@ -59,6 +60,8 @@ interface State {
   s: Axis;
   spring: Spring;
   hovering: boolean;
+  /** Escala con el mouse encima: HOVER_SCALE, o 1 si la card tiene `data-tilt-zoom="off"`. */
+  hoverScale: number;
   /** Dónde empezó el click, para notar si se convierte en arrastre. */
   press: { x: number; y: number } | null;
   frame: number;
@@ -152,6 +155,7 @@ function attach(el: HTMLElement) {
     s: axis(1),
     spring: FOLLOW,
     hovering: false,
+    hoverScale: el.dataset.tiltZoom === 'off' ? 1 : HOVER_SCALE,
     press: null,
     frame: 0,
     last: 0,
@@ -161,7 +165,7 @@ function attach(el: HTMLElement) {
   el.addEventListener('pointerenter', (event) => {
     if (event.pointerType !== 'mouse') return;
     state.hovering = true;
-    state.s.target = HOVER_SCALE;
+    state.s.target = state.hoverScale;
     animate(el, state, state.press ? PRESS : FOLLOW);
   });
 
@@ -214,7 +218,7 @@ function attach(el: HTMLElement) {
       if (!state.press) return;
       state.press = null;
       level(state);
-      state.s.target = state.hovering ? HOVER_SCALE : 1;
+      state.s.target = state.hovering ? state.hoverScale : 1;
       animate(el, state, RELEASE);
     };
     window.addEventListener('pointerup', release);

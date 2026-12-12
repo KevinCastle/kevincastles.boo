@@ -28,6 +28,8 @@ interface Props extends Omit<HTMLAttributes<'div'>, 'class'> {
    * (follow). Se puede fijar con 'follow' o 'press', o apagar con `tilt={false}`.
    */
   tilt?: boolean | 'follow' | 'press';
+  /** Crecer un poco con el mouse encima. `false` lo quita y deja la inclinación: para cards cuyo contenido hace su propio zoom. */
+  tiltZoom?: boolean;
   class?: string;
 }
 
@@ -38,6 +40,7 @@ const {
   tvStatic = false,
   as = 'div',
   tilt = true,
+  tiltZoom = true,
   class: className,
   ...rest
 } = Astro.props;
@@ -60,7 +63,13 @@ const linkProps = href
   : {};
 ---
 
-<Element class:list={classes} {...linkProps} data-tilt={tilt === false ? undefined : tilt === true ? '' : tilt} {...rest}>
+<Element
+  class:list={classes}
+  {...linkProps}
+  data-tilt={tilt === false ? undefined : tilt === true ? '' : tilt}
+  data-tilt-zoom={tiltZoom ? undefined : 'off'}
+  {...rest}
+>
   <slot />
   {href && <ArrowUpRightIcon weight="bold" className="kc-card__arrow" aria-hidden="true" />}
 </Element>
