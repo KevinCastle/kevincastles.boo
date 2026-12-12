@@ -273,16 +273,22 @@
     outline-color: var(--on-violet);
   }
 
+  /* Inclinación 3D que sigue al mouse (src/lib/tilt.ts). Solo mientras se mueve; en reposo no hay transform. */
+  .kc-card[data-tilting] {
+    transform: perspective(800px) rotateX(var(--kc-rx, 0deg)) rotateY(var(--kc-ry, 0deg)) scale(var(--kc-s, 1));
+  }
+
   .kc-card--link {
     cursor: pointer;
     transition:
-      transform var(--duration-base) var(--ease-standard),
+      translate var(--duration-base) var(--ease-standard),
       box-shadow var(--duration-base) var(--ease-standard);
   }
 
+  /* `translate` y no `transform`, para sumarse a la inclinación en vez de pisarla. */
   .kc-card--link:hover {
     color: inherit;
-    transform: translateY(-4px);
+    translate: 0 -4px;
     box-shadow: var(--shadow-hover);
   }
 
@@ -546,7 +552,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .kc-card--link:hover {
-      transform: none;
+      translate: none;
     }
 
     .kc-carousel__dot {

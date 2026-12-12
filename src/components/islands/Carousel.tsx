@@ -77,6 +77,8 @@ export default function Carousel({
   const [enhanced, setEnhanced] = useState(false);
   const [active, setActive] = useState(0);
   const [total, setTotal] = useState(0);
+  /** Posiciones a las que el carrusel puede llegar: con varias cards a la vista, menos que `total`. */
+  const [stops, setStops] = useState(0);
 
   const measure = useCallback(() => {
     const track = trackRef.current;
@@ -122,8 +124,12 @@ export default function Carousel({
       frame = requestAnimationFrame(() => {
         const m = measure();
         if (!m) return;
+        const last = lastReachableIndex(m.offsets, m.maxScroll);
         setTotal(m.offsets.length);
-        setActive(Math.min(nearestIndex(m.offsets, m.scrollLeft), lastReachableIndex(m.offsets, m.maxScroll)));
+        setStops(last + 1);
+        // En el tope derecho el último punto queda activo, aunque el snap no calce exacto.
+        const atEnd = m.maxScroll > 0 && m.scrollLeft >= m.maxScroll - 2;
+        setActive(atEnd ? last : Math.min(nearestIndex(m.offsets, m.scrollLeft), last));
       });
     };
 
@@ -250,9 +256,9 @@ export default function Carousel({
         {children}
       </div>
 
-      {dots && enhanced && multiple && (
+      {dots && enhanced && stops > 1 && (
         <div className="kc-carousel__dots" aria-hidden="true">
-          {Array.from({ length: total }, (_, index) => (
+          {Array.from({ length: stops }, (_, index) => (
             <span key={index} className="kc-carousel__dot" data-active={index === active || undefined} />
           ))}
         </div>
