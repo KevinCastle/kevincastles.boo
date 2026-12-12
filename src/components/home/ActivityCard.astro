@@ -31,7 +31,15 @@ const summary =
       ))
     }
   </div>
-  <p class="text-body-sm text-ink-muted">{summary}</p>
+  <div class="kc-activity__footer">
+    <p class="text-body-sm text-ink-muted">{summary}</p>
+    {/* Como la grilla, la leyenda es solo visual: el total ya resume la actividad. */}
+    <div class="kc-activity__legend font-mono text-label text-ink-muted" aria-hidden="true">
+      <span>{t('activity.less')}</span>
+      {[0, 1, 2, 3, 4].map((level) => <span class="kc-activity__cell" data-level={level} />)}
+      <span>{t('activity.more')}</span>
+    </div>
+  </div>
 </BentoCard>
 
 <style is:global>
@@ -45,6 +53,34 @@ const summary =
     grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
     grid-auto-flow: column;
     gap: 3px;
+  }
+
+  .kc-activity__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .kc-activity__legend {
+    /* Si baja a otra fila, se queda a la derecha. */
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .kc-activity__legend .kc-activity__cell {
+    width: 10px;
+  }
+
+  .kc-activity__legend > span:first-child {
+    margin-inline-end: 4px;
+  }
+
+  .kc-activity__legend > span:last-child {
+    margin-inline-start: 4px;
   }
 
   .kc-activity__cell {
