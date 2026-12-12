@@ -36,6 +36,8 @@ const cache = new Map<Locale, Promise<HomeContent>>();
 
 export function getHomeContent(locale: Locale): Promise<HomeContent> {
   if (!ATRIL_URL) return Promise.resolve(fromMock());
+  // En dev se lee en cada request, para ver al tiro lo que se publica en Atril.
+  if (import.meta.env.DEV) return load(ATRIL_URL, locale);
   if (!cache.has(locale)) cache.set(locale, load(ATRIL_URL, locale));
   return cache.get(locale)!;
 }

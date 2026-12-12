@@ -20,15 +20,15 @@
     {
       "binding": "DB",
       "database_name": "kevin-portfolio-cms",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "7401c1e0-1635-4eea-a9b1-e0faa3aeba62",
       // Las de Atril más las del sitio (migrations/), juntas por el comando atril.
       "migrations_dir": ".atril/migrations"
     }
   ],
   // npx wrangler r2 bucket create kevin-portfolio-cms-media
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "kevin-portfolio-cms-media" }],
-  // npx wrangler kv namespace create OAUTH_KV
-  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" }],
+  // npx wrangler kv namespace create kevin-portfolio-cms-oauth (OAUTH_KV ya existía en la cuenta)
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "7cc7c112a0a24619bb27188dad7fad6b" }],
   "vars": {
     // Orígenes que pueden leer la API pública desde el navegador ("*" = cualquiera)
     "ALLOWED_ORIGINS": "*"
