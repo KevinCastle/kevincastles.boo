@@ -15,7 +15,7 @@ export const ui = {
     'nav.home': 'Home',
     'nav.projects': 'Projects',
     'nav.cv': 'CV',
-    'lang.switch': 'Ver en español',
+    'lang.switch': 'Switch to Spanish',
     'theme.switch': 'Switch theme',
     'intro.avatarAlt': 'Kevin Castillo',
     'intro.downloadCv': 'Download CV',

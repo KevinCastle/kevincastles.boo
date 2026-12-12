@@ -49,12 +49,12 @@ const links = [
     <a
       href={otherHref}
       hreflang={otherLocale}
-      lang={otherLocale}
       class="kc-glass kc-header__lang"
-      aria-label={t('lang.switch')}
+      aria-label={`${locale.toUpperCase()}, ${t('lang.switch')}`}
+      title={t('lang.switch')}
     >
       <TranslateIcon size={18} aria-hidden="true" />
-      {otherLocale.toUpperCase()}
+      {locale.toUpperCase()}
     </a>
     <ThemeToggle client:load label={t('theme.switch')} />
   </div>

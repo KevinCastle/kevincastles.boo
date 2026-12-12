@@ -16,8 +16,10 @@ import UsesCard from '../components/home/UsesCard.astro';
 import StackCard from '../components/home/StackCard.astro';
 import ClosingCTA from '../components/home/ClosingCTA.astro';
 import SiteFooter from '../components/home/SiteFooter.astro';
+import { GITHUB_TOKEN } from 'astro:env/server';
+import { fetchContributionActivity } from '../lib/github';
 import {
-  activity,
+  activity as mockActivity,
   experience,
   favorites,
   funFacts,
@@ -31,6 +33,7 @@ import { useTranslations, type Locale } from '../i18n/ui';
 
 const locale: Locale = 'en';
 const t = useTranslations(locale);
+const activity = (await fetchContributionActivity(profile.githubLogin, GITHUB_TOKEN)) ?? mockActivity;
 ---
 
 <BaseLayout title={t('meta.title')} description={t('meta.description')} lang={locale}>

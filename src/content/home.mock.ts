@@ -28,9 +28,9 @@ export const profile: Profile = {
   location: 'Santiago, Chile',
   timeZone: 'America/Santiago',
   github: 'https://github.com/KevinCastle',
+  githubLogin: 'KevinCastle',
   linkedin: 'https://linkedin.com/in/kevincastillo-dev',
-  // TODO: confirmar el correo cuando se elija el dominio nuevo.
-  email: 'me@kevcastles.boo',
+  email: 'kevcastlesboo@gmail.com',
   // TODO: agregar el PDF generado con RenderCV.
   cvUrl: '/cv/kevin-castillo-cv.pdf',
   status: 'open to opportunities',
@@ -123,8 +123,8 @@ export const stack: StackGroup[] = [
 export const weather: Weather = { temperature: 24, description: 'Clear sky' };
 
 /**
- * Mock: la misma grilla pseudoaleatoria del canvas. En el paso de datos vivos
- * viene de la API GraphQL de GitHub. total es null para no publicar un número falso.
+ * Fallback cuando no hay GITHUB_TOKEN: la grilla pseudoaleatoria del canvas.
+ * Los datos reales vienen de src/lib/github.ts. total es null para no publicar un número falso.
  */
 export const activity: Activity = {
   levels: (() => {

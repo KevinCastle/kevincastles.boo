@@ -18,6 +18,8 @@ export interface Profile {
   /** Zona horaria IANA para la hora del status. */
   timeZone: string;
   github: string;
+  /** Usuario de GitHub para la API de contribuciones. */
+  githubLogin: string;
   linkedin: string;
   email: string;
   cvUrl: string;
