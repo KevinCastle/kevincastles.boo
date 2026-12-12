@@ -14,21 +14,58 @@ interface Props {
 
 const { locale, city, class: className } = Astro.props;
 const t = useTranslations(locale);
+
+/**
+ * Fondo del mapa: dos imágenes en src/assets/images, map-dark y map-light (.webp, .png o .jpg),
+ * centradas en el punto donde va el pin. Las genera scripts/make-map.mjs con Stadia Maps.
+ * Mientras no estén las dos, se dibujan las calles en SVG.
+ * Son decorativas (alt vacío): la card ya se llama "Mapa de Santiago, Chile".
+ */
+const mapImages = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/map-{dark,light}.{webp,png,jpg,jpeg}',
+  { eager: true },
+);
+const findMap = (theme: 'dark' | 'light') =>
+  Object.entries(mapImages).find(([path]) => path.includes(`/map-${theme}.`))?.[1].default;
+const mapDark = findMap('dark');
+const mapLight = findMap('light');
+// La card mide como mucho ~480px de ancho (tablet); 2x para pantallas retina.
+const imageProps = {
+  alt: '',
+  widths: [480, 720, 960],
+  sizes: '(min-width: 600px) 480px, 100vw',
+  loading: 'lazy' as const,
+};
 ---
 
 <BentoCard as="section" class:list={['kc-map', className]} aria-label={t('map.label')}>
-  <svg viewBox="0 0 480 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="kc-map__streets">
-    <g fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M-10 40 L490 70"></path>
-      <path d="M-10 120 L490 96"></path>
-      <path d="M80 -10 L130 190"></path>
-      <path d="M250 -10 L210 190"></path>
-      <path d="M380 -10 L420 190"></path>
-      <path d="M-10 160 Q200 130 490 150"></path>
-    </g>
-    <!-- Río Mapocho -->
-    <path d="M300 -10 C330 60 360 110 490 128" fill="none" stroke="var(--glow-violet)" stroke-width="10"></path>
-  </svg>
+  {
+    mapDark && mapLight ? (
+      <>
+        <Image src={mapDark} {...imageProps} class="kc-map__image hidden dark:block" />
+        <Image src={mapLight} {...imageProps} class="kc-map__image block dark:hidden" />
+        {/* Crédito que piden Stadia Maps y OpenStreetMap por usar sus mapas. */}
+        <p class="kc-map__credit">
+          <a href="https://stadiamaps.com/" target="_blank" rel="noopener noreferrer">© Stadia Maps</a>
+          <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
+        </p>
+      </>
+    ) : (
+      <svg viewBox="0 0 480 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="kc-map__streets">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M-10 40 L490 70" />
+          <path d="M-10 120 L490 96" />
+          <path d="M80 -10 L130 190" />
+          <path d="M250 -10 L210 190" />
+          <path d="M380 -10 L420 190" />
+          <path d="M-10 160 Q200 130 490 150" />
+        </g>
+        {/* Río Mapocho */}
+        <path d="M300 -10 C330 60 360 110 490 128" fill="none" stroke="var(--glow-violet)" stroke-width="10" />
+      </svg>
+    )
+  }
   <div class="kc-map__pin" aria-hidden="true">
     <Image src={logoWhite} alt="" width={30} height={28} densities={[1, 2]} class="hidden object-contain dark:block" />
     <Image src={logoNavy} alt="" width={30} height={28} densities={[1, 2]} class="block object-contain dark:hidden" />
@@ -42,6 +79,42 @@ const t = useTranslations(locale);
 <style is:global>
   .kc-map {
     padding: 0;
+  }
+
+  .kc-map__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* El pin está a 46% del alto: la imagen se recorta alrededor de ese punto. */
+    object-position: 50% 46%;
+  }
+
+  .kc-map__credit {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    max-width: calc(100% - var(--space-4));
+    margin: 0;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    font-size: 10px;
+    line-height: 14px;
+  }
+
+  .kc-map__credit a {
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  .kc-map__credit a:hover {
+    color: var(--ink);
+    text-decoration: underline;
   }
 
   .kc-map__streets {
