@@ -10,7 +10,7 @@
 import { ATRIL_URL } from 'astro:env/server';
 import type { Locale } from '../i18n/ui';
 import * as mock from './home.mock';
-import type { Experience, Favorite, Profile, Project, StackGroup, UsesItem } from './types';
+import { USES_ICONS, type Experience, type Favorite, type Profile, type Project, type StackGroup, type Uses, type UsesIcon } from './types';
 
 export interface HomeContent {
   profile: Profile;
@@ -18,7 +18,7 @@ export interface HomeContent {
   funFacts: string[];
   projects: Project[];
   favorites: Favorite[];
-  uses: { hardware: UsesItem[]; software: UsesItem[] };
+  uses: Uses;
   stack: StackGroup[];
 }
 
@@ -97,7 +97,12 @@ interface AtrilFavorite {
   href: string;
 }
 
-type Named = { name: string; category: string };
+interface AtrilUses {
+  photo: AtrilImage | null;
+  items?: { name: string; detail: string; icon: string }[];
+}
+
+const usesIcon = (icon: string): UsesIcon => (USES_ICONS as readonly string[]).includes(icon) ? (icon as UsesIcon) : 'other';
 
 async function load(base: string, locale: Locale): Promise<HomeContent> {
   async function get<T>(path: string): Promise<T> {
@@ -113,7 +118,7 @@ async function load(base: string, locale: Locale): Promise<HomeContent> {
     get<Entry<AtrilExperience>[]>('experience'),
     get<Entry<AtrilProject>[]>('projects'),
     get<Entry<AtrilFavorite>[]>('favorites'),
-    get<Entry<{ hardware: Named[]; software: Named[] }>>('uses'),
+    get<Entry<AtrilUses>>('uses'),
     get<Entry<{ groups: { name: string; items: { tech: string }[] }[] }>>('stack'),
     get<Entry<{ facts: { text: string }[] }>>('fun_facts'),
   ]);
@@ -159,7 +164,11 @@ async function load(base: string, locale: Locale): Promise<HomeContent> {
       ...(f.image ? { image: f.image.url } : {}),
       ...(f.href ? { href: f.href } : {}),
     })),
-    uses: { hardware: uses.data.hardware, software: uses.data.software },
+    uses: {
+      ...(uses.data.photo ? { photo: { src: uses.data.photo.url, alt: uses.data.photo.alt } } : {}),
+      // Una entrada guardada con el modelo anterior no tiene items: la card queda vacía hasta editarla.
+      items: (uses.data.items ?? []).map((item) => ({ name: item.name, detail: item.detail, icon: usesIcon(item.icon) })),
+    },
     stack: stack.data.groups.map((g) => ({ name: g.name, items: g.items.map((i) => i.tech) })),
   };
 }

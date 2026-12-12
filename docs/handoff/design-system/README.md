@@ -25,6 +25,7 @@ Hay dos temas: **Dark**, el primario (el Panic Mode original), y **Light**.
   - `amber` es un **relleno**: CTA principal, una card destacada por vista, subrayado de títulos y estado activo. Lo que va encima usa `on-amber`.
   - `amber` **nunca** va como texto en light (1.6:1). Para ámbar como texto usa `amber-ink`: igual al ámbar en dark y `#8a5a00` en light.
 - Links en el cuerpo: `link`. Tags: relleno `violet` con `on-violet`; si el tag va sin relleno, `violet-ink`.
+- **Acento secundario:** una sola card por vista puede ir en relleno sólido `violet`, con texto `on-violet` (5.6:1). En la home es Stack, porque es información clave para un reclutador. Sus tiles van sobre `rgba(19,26,38,.25)` con íconos y texto blancos (7.6:1). Nunca va al lado de otra card de acento del mismo color, y no compite con la card `amber`, que sigue siendo la principal.
 - Foco de teclado: outline sólido de 2px en `focus` con `outline-offset: 2px`, en todo elemento interactivo. Pasa 3:1 en ambos temas.
 - No uses colores de marca de terceros (LinkedIn, GitHub, Spotify) en las cards. Los íconos de redes van en `ink` o `ink-muted`.
 
@@ -70,6 +71,7 @@ La home combina dos texturas opuestas: **vidrio frosted** en las superficies y *
 - **Fondo (`.kc-backdrop`):** `surface` con un `glow-amber` arriba a la izquierda, un `glow-violet` abajo a la derecha y el grano (`assets/Textures/grain.png`) encima, a `grain-opacity` con `mix-blend-mode: overlay`. Es lo que el vidrio desenfoca.
 - **Cards de la home:** `.kc-card--glass`, con `glass`, borde `glass-border`, `shadow-glass` y `backdrop-filter: blur(var(--blur-glass))`. La opacidad de `glass` está calculada para que `ink-muted` pase AA sobre el punto más intenso de los glows. No la bajes.
 - **Un solo nivel de vidrio.** Nunca pongas vidrio sobre vidrio: multiplica el costo en GPU y destruye el contraste.
+- **Vidrio elevado (`glass-raised`):** un tono más claro y opaco, con brillo superior (`shadow-glass-raised`, borde `glass-raised-border`), para la card más importante de la vista. En la home es el intro ("Hi, I'm Kevin."). Su texto secundario usa `ink-muted-raised`. Máximo uno por vista, y no cuenta como vidrio sobre vidrio porque está al mismo nivel que las demás cards.
 - **Texto largo en sólido.** Los casos de estudio, el about extendido y cualquier párrafo de más de 3 líneas van sobre `surface` o `surface-raised`, no sobre vidrio.
 - **Fallbacks obligatorios:** sin soporte de `backdrop-filter`, o con `prefers-reduced-transparency: reduce`, el vidrio pasa a `surface-raised`.
 - **Liquid glass solo como mejora progresiva**, en la nav flotante y el toggle de tema: un filtro SVG de desplazamiento en navegadores que lo soportan (Chromium), con el frosted normal como base para el resto.

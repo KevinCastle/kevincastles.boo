@@ -1,59 +1,146 @@
 ---
-import { CodeIcon, KeyboardIcon } from '@phosphor-icons/react/dist/ssr';
+import { Image } from 'astro:assets';
+import {
+  DesktopTowerIcon,
+  HeadphonesIcon,
+  KeyboardIcon,
+  LaptopIcon,
+  MonitorIcon,
+  MouseIcon,
+  WrenchIcon,
+} from '@phosphor-icons/react/dist/ssr';
 import BentoCard from '../ui/BentoCard.astro';
-import type { UsesItem } from '../../content/types';
+import type { Uses, UsesIcon } from '../../content/types';
 import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
   locale: Locale;
-  hardware: UsesItem[];
-  software: UsesItem[];
+  uses: Uses;
   class?: string;
 }
 
-const { locale, hardware, software, class: className } = Astro.props;
+const { locale, uses, class: className } = Astro.props;
 const t = useTranslations(locale);
 
-const groups = [
-  { id: 'hardware', title: t('uses.hardware'), Icon: KeyboardIcon, items: hardware },
-  { id: 'software', title: t('uses.software'), Icon: CodeIcon, items: software },
-];
+const ICONS: Record<UsesIcon, typeof LaptopIcon> = {
+  laptop: LaptopIcon,
+  keyboard: KeyboardIcon,
+  mouse: MouseIcon,
+  monitor: MonitorIcon,
+  desktop: DesktopTowerIcon,
+  headphones: HeadphonesIcon,
+  other: WrenchIcon,
+};
+
+const photo = uses.photo;
 ---
 
-<BentoCard as="section" class:list={['gap-3', className]} aria-labelledby="uses-title">
+<BentoCard as="section" class:list={['kc-uses gap-3.5', className]} aria-labelledby="uses-title">
   <h2 id="uses-title" class="font-mono text-label text-ink-muted uppercase">{t('uses.title')}</h2>
-  <div class="kc-uses">
+  <div class="kc-uses__body">
     {
-      groups.map(({ id, title, Icon, items }) => (
-        <div>
-          <h3 id={`uses-${id}`} class="mb-1 flex items-center gap-2 font-semibold">
-            <Icon size={16} aria-hidden="true" />
-            {title}
-          </h3>
-          <ul class="text-body-sm" aria-labelledby={`uses-${id}`}>
-            {items.map((item) => (
-              <li class="flex justify-between gap-2 border-t border-glass-border py-2">
-                <span>{item.name}</span>
-                <span class="text-ink-muted">{item.category}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
+      photo && (
+        <figure class="kc-uses__photo">
+          {typeof photo.src === 'string' ? (
+            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+          ) : (
+            <Image src={photo.src} alt={photo.alt} widths={[320, 640]} sizes="(width < 600px) 100vw, 320px" />
+          )}
+          <figcaption class="kc-uses__tag" aria-hidden="true">~/desk</figcaption>
+        </figure>
+      )
     }
+    <ul class="kc-uses__list">
+      {
+        uses.items.map(({ name, detail, icon }) => {
+          const Icon = ICONS[icon];
+          return (
+            <li class="flex items-center gap-2.5">
+              <span class="kc-uses__icon" aria-hidden="true">
+                <Icon size={18} weight="duotone" />
+              </span>
+              <span class="flex min-w-0 flex-col">
+                <span class="text-body-sm font-semibold">{name}</span>
+                {detail && <span class="kc-uses__detail text-ink-muted">{detail}</span>}
+              </span>
+            </li>
+          );
+        })
+      }
+    </ul>
   </div>
 </BentoCard>
 
 <style is:global>
-  .kc-uses {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
+  .kc-uses__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
-  @container (width < 360px) {
-    .kc-uses {
-      grid-template-columns: minmax(0, 1fr);
+  .kc-uses__photo {
+    position: relative;
+    height: 150px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .kc-uses__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kc-uses__tag {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    font: 500 12px/16px var(--font-mono);
+  }
+
+  .kc-uses__list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kc-uses__detail {
+    font: 400 12px/16px var(--font-sans);
+  }
+
+  .kc-uses__icon {
+    display: grid;
+    flex: 0 0 36px;
+    place-items: center;
+    height: 36px;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--amber-ink);
+  }
+
+  /* Con espacio, la foto va al lado de la lista y toma su alto. */
+  @container (width >= 380px) {
+    .kc-uses__body {
+      flex-direction: row;
+    }
+
+    .kc-uses__photo {
+      flex: 0 0 38%;
+      height: auto;
+      min-height: 240px;
     }
   }
 </style>

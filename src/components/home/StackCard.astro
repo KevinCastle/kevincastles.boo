@@ -1,7 +1,8 @@
 ---
+import { CodeIcon, MaskHappyIcon } from '@phosphor-icons/react/dist/ssr';
 import BentoCard from '../ui/BentoCard.astro';
-import Tag from '../ui/Tag.astro';
 import type { StackGroup } from '../../content/types';
+import { techIcon } from '../../lib/tech-icons';
 import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -12,26 +13,106 @@ interface Props {
 
 const { locale, groups, class: className } = Astro.props;
 const t = useTranslations(locale);
+
+/** Tecnologías sin logo de marca: Playwright usa la máscara, como en el canvas; el resto, código. */
+const fallbackIcon = (name: string) => (name.trim().toLowerCase() === 'playwright' ? MaskHappyIcon : CodeIcon);
+
+/** El primer grupo ocupa todo el ancho; el resto va de a dos columnas cuando hay espacio. */
+const rows = [groups.slice(0, 1), groups.slice(1)].filter((row) => row.length > 0);
 ---
 
-<BentoCard as="section" class:list={['gap-3.5', className]} aria-labelledby="stack-title">
-  <h2 id="stack-title" class="font-mono text-label text-ink-muted uppercase">{t('stack.title')}</h2>
-  <div class="flex flex-col gap-3.5">
-    {
-      groups.map((group, index) => (
-        <div class="flex flex-col gap-2">
-          <h3 id={`stack-${index}`} class="text-body-sm text-ink-muted">
-            {group.name}
-          </h3>
-          <ul class="flex flex-wrap gap-2" aria-labelledby={`stack-${index}`}>
-            {group.items.map((item) => (
-              <li>
-                <Tag>{item}</Tag>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
-  </div>
+<BentoCard as="section" tone="violet" class:list={['kc-stack gap-4', className]} aria-labelledby="stack-title">
+  <h2 id="stack-title" class="flex items-center gap-1.5 font-mono text-label uppercase">
+    <CodeIcon size={14} weight="duotone" aria-hidden="true" />
+    {t('stack.title')}
+  </h2>
+  {
+    rows.map((row, rowIndex) => (
+      <div class:list={['flex flex-col gap-4', rowIndex > 0 && 'kc-stack__split']}>
+        {row.map((group) => {
+          const id = `stack-${groups.indexOf(group)}`;
+          return (
+            <div class="flex flex-col gap-2.5">
+              <h3 id={id} class="kc-stack__group font-mono">
+                <span aria-hidden="true">// </span>
+                {group.name}
+              </h3>
+              <ul class="kc-stack__list" aria-labelledby={id}>
+                {group.items.map((item) => {
+                  const paths = techIcon(item);
+                  const Fallback = fallbackIcon(item);
+                  return (
+                    <li class="kc-stack__item">
+                      <span class="kc-stack__tile" aria-hidden="true">
+                        {paths ? (
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            {paths.map((d) => (
+                              <path d={d} />
+                            ))}
+                          </svg>
+                        ) : (
+                          <Fallback size={22} weight="duotone" />
+                        )}
+                      </span>
+                      <span class="kc-stack__name">{item}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    ))
+  }
 </BentoCard>
+
+<style is:global>
+  @container (width >= 380px) {
+    .kc-stack__split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .kc-stack__group {
+    margin: 0;
+    color: rgb(255 255 255 / 0.9);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  .kc-stack__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kc-stack__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 64px;
+  }
+
+  /* Tiles sobre el violeta: navy al 25% con íconos y texto blancos (7.6:1). */
+  .kc-stack__tile {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 12px;
+    background: rgb(19 26 38 / 0.25);
+  }
+
+  .kc-stack__name {
+    font: 400 12px/16px var(--font-sans);
+    text-align: center;
+  }
+</style>

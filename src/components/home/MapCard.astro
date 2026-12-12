@@ -16,7 +16,7 @@ const { locale, city, class: className } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<BentoCard as="section" class:list={['kc-map min-h-44', className]} aria-label={t('map.label')}>
+<BentoCard as="section" class:list={['kc-map', className]} aria-label={t('map.label')}>
   <svg viewBox="0 0 480 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="kc-map__streets">
     <g fill="none" stroke="currentColor" stroke-width="2">
       <path d="M-10 40 L490 70"></path>

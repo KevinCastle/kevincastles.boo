@@ -15,11 +15,15 @@
   --violet-ink: #9d87f0;
   --focus: #f6b93b;
   --glass: rgba(29,37,53,0.72);
+  --glass-raised: rgba(37,46,65,0.88);
+  --glass-raised-border: rgba(255,255,255,0.16);
+  --ink-muted-raised: #9ca5b6;
   --glass-border: rgba(255,255,255,0.08);
   --glow-amber: rgba(246,185,59,0.2);
   --glow-violet: rgba(107,79,216,0.35);
   --shadow-card: 0 1px 2px rgba(0,0,0,0.35);
   --shadow-hover: 0 6px 20px rgba(0,0,0,0.45);
+  --shadow-glass-raised: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.04), 0 18px 48px rgba(0,0,0,0.5);
   --shadow-glass: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 32px rgba(0,0,0,0.35);
 }
 [data-theme="light"] {
@@ -38,11 +42,15 @@
   --violet-ink: #6b4fd8;
   --focus: #8a5a00;
   --glass: rgba(255,255,255,0.6);
+  --glass-raised: rgba(255,255,255,0.82);
+  --glass-raised-border: #ffffff;
+  --ink-muted-raised: #5b6476;
   --glass-border: rgba(255,255,255,0.8);
   --glow-amber: rgba(246,185,59,0.45);
   --glow-violet: rgba(107,79,216,0.3);
   --shadow-card: 0 1px 2px rgba(19,26,38,0.06), 0 4px 12px rgba(19,26,38,0.06);
   --shadow-hover: 0 8px 24px rgba(19,26,38,0.12);
+  --shadow-glass-raised: inset 0 1px 0 #ffffff, 0 16px 40px rgba(19,26,38,0.12);
   --shadow-glass: inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 32px rgba(19,26,38,0.08);
 }
 :root {

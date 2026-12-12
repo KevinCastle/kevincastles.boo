@@ -1,5 +1,14 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
+import { CaretLeftIcon, CaretRightIcon, HandGrabbingIcon } from '@phosphor-icons/react';
 import {
   formatPosition,
   keyAction,
@@ -28,6 +37,16 @@ interface Props {
   dots?: boolean;
   /** Colores de flechas y puntos según la card que lo contiene. */
   tone?: 'glass' | 'accent';
+  /**
+   * arrows: flechas arriba a la derecha.
+   * drag: sin flechas; la pista se arrastra con el mouse y muestra el aviso dragHint.
+   * En los dos modos funcionan el swipe, el teclado y el anuncio de posición.
+   */
+  controls?: 'arrows' | 'drag';
+  /** Texto corto del aviso en modo drag, p. ej. "drag". */
+  dragHint?: string;
+  /** Nombre accesible de la pista con scroll. */
+  trackLabel?: string;
   /** Slides, normalmente <CarouselSlide> desde Astro. */
   children: ReactNode;
 }
@@ -49,6 +68,9 @@ export default function Carousel({
   perView = 'one',
   dots = false,
   tone = 'glass',
+  controls = 'arrows',
+  dragHint,
+  trackLabel,
   children,
 }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -116,6 +138,49 @@ export default function Carousel({
     };
   }, [measure]);
 
+  // Arrastre con mouse (en touch el scroll ya es nativo). Mientras se arrastra se apaga el
+  // scroll-snap para que la pista siga al puntero; al soltar vuelve y se acomoda sola.
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  /** Se activa al soltar después de arrastrar, para que ese click no abra un link. */
+  const suppressClick = useRef(false);
+  const [dragging, setDragging] = useState(false);
+
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (controls !== 'drag' || event.pointerType !== 'mouse' || event.button !== 0) return;
+    const track = trackRef.current;
+    if (!track) return;
+    drag.current = { x: event.clientX, left: track.scrollLeft, moved: false };
+  }
+
+  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    const state = drag.current;
+    const track = trackRef.current;
+    if (!state || !track) return;
+    const dx = event.clientX - state.x;
+    if (!state.moved && Math.abs(dx) < 5) return;
+    if (!state.moved) {
+      state.moved = true;
+      setDragging(true);
+      track.setPointerCapture(event.pointerId);
+    }
+    track.scrollLeft = state.left - dx;
+  }
+
+  function endDrag() {
+    const moved = drag.current?.moved ?? false;
+    drag.current = null;
+    if (!moved) return;
+    setDragging(false);
+    suppressClick.current = true;
+    setTimeout(() => (suppressClick.current = false), 0);
+  }
+
+  function onClickCapture(event: MouseEvent<HTMLDivElement>) {
+    if (!suppressClick.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     const action = keyAction(event.key);
     if (!action) return;
@@ -142,22 +207,31 @@ export default function Carousel({
       data-tone={tone}
       data-per-view={perView}
       data-enhanced={enhanced || undefined}
+      data-controls={controls}
       onKeyDown={onKeyDown}
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className="kc-carousel__header flex items-center justify-between gap-3">
         <h2 className="kc-carousel__heading font-mono text-label uppercase">{heading}</h2>
+        {controls === 'drag' && dragHint && (
+          <span className="kc-carousel__hint font-mono text-label" aria-hidden="true">
+            <HandGrabbingIcon size={14} weight="duotone" />
+            {dragHint}
+          </span>
+        )}
         {/* Reservan su espacio antes de hidratar (invisible) para que el layout no salte. */}
-        <div
-          className={`kc-carousel__controls flex gap-1.5${enhanced ? '' : ' invisible'}`}
-          hidden={total > 0 && !multiple}
-        >
-          <button type="button" className="kc-carousel__arrow" aria-label={prevLabel} onClick={() => step(-1)}>
-            <CaretLeftIcon size={18} weight="bold" aria-hidden="true" />
-          </button>
-          <button type="button" className="kc-carousel__arrow" aria-label={nextLabel} onClick={() => step(1)}>
-            <CaretRightIcon size={18} weight="bold" aria-hidden="true" />
-          </button>
-        </div>
+        {controls === 'arrows' && (
+          <div
+            className={`kc-carousel__controls flex gap-1.5${enhanced ? '' : ' invisible'}`}
+            hidden={total > 0 && !multiple}
+          >
+            <button type="button" className="kc-carousel__arrow" aria-label={prevLabel} onClick={() => step(-1)}>
+              <CaretLeftIcon size={18} weight="bold" aria-hidden="true" />
+            </button>
+            <button type="button" className="kc-carousel__arrow" aria-label={nextLabel} onClick={() => step(1)}>
+              <CaretRightIcon size={18} weight="bold" aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
 
       <div
@@ -165,6 +239,13 @@ export default function Carousel({
         className="kc-carousel__track"
         // Contenedor con scroll: tiene que poder recibir foco para usarse con teclado.
         tabIndex={0}
+        aria-label={trackLabel}
+        data-dragging={dragging || undefined}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClickCapture={onClickCapture}
       >
         {children}
       </div>

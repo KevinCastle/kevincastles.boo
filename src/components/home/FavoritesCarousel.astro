@@ -17,7 +17,7 @@ const { locale, items, class: className } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<BentoCard class:list={['min-h-70', className]}>
+<BentoCard class:list={['kc-favorites', className]}>
   <Carousel
     client:visible
     label={t('favorites.title')}
@@ -25,41 +25,53 @@ const t = useTranslations(locale);
     nextLabel={t('favorites.next')}
     positionTemplate={t('favorites.position')}
     perView="auto"
+    controls="drag"
+    dragHint={t('favorites.drag')}
+    trackLabel={t('favorites.scroll')}
+    dots
   >
     {
       items.map((item, index) => (
         <CarouselSlide
           as="figure"
           label={formatPosition(t('slide.position'), index + 1, items.length)}
-          class="flex w-30 flex-col gap-1.5"
+          class="kc-favorites__item"
         >
           {typeof item.image === 'string' ? (
             // Portada subida a Atril: ya viene achicada, se usa tal cual.
             <img
               src={item.image}
               alt=""
-              width={120}
-              height={180}
+              width={132}
+              height={198}
               loading="lazy"
               decoding="async"
-              class="aspect-2/3 w-full rounded-sm border border-line object-cover"
+              draggable="false"
+              class="kc-favorites__cover"
             />
           ) : item.image ? (
             <Image
               src={item.image}
               alt=""
-              width={120}
-              height={180}
+              width={132}
+              height={198}
               densities={[1, 2]}
-              class="aspect-2/3 w-full rounded-sm border border-line object-cover"
+              draggable="false"
+              class="kc-favorites__cover"
             />
           ) : (
-            <div class="grid aspect-2/3 place-items-center rounded-sm border border-line bg-surface-raised p-2 text-center text-body-sm text-ink-muted" aria-hidden="true">
+            <div class="kc-favorites__cover kc-favorites__cover--empty" aria-hidden="true">
               {item.title} {t('favorites.cover')}
             </div>
           )}
-          <figcaption class="text-body-sm">
-            {item.href ? <a href={item.href} class="block font-semibold">{item.title}</a> : <span class="block font-semibold">{item.title}</span>}
+          <figcaption class="kc-favorites__caption">
+            {item.href ? (
+              <a href={item.href} class="block font-semibold">
+                {item.title}
+              </a>
+            ) : (
+              <span class="block font-semibold">{item.title}</span>
+            )}
             <span class="text-ink-muted">{item.kind}</span>
           </figcaption>
         </CarouselSlide>
@@ -67,3 +79,59 @@ const t = useTranslations(locale);
     }
   </Carousel>
 </BentoCard>
+
+<style is:global>
+  /* La pista llega hasta los bordes de la card; el título y los puntos mantienen el margen. */
+  .kc-favorites {
+    --kc-favorites-inset: var(--space-5);
+    padding-inline: 0;
+  }
+
+  .kc-favorites .kc-carousel__header {
+    padding-inline: var(--kc-favorites-inset);
+  }
+
+  .kc-favorites .kc-carousel__track {
+    padding: 4px var(--kc-favorites-inset) 8px;
+    scroll-padding-inline: var(--kc-favorites-inset);
+  }
+
+  .kc-favorites__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 118px;
+  }
+
+  @container (width >= 380px) {
+    .kc-favorites__item {
+      width: 132px;
+    }
+  }
+
+  .kc-favorites__cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+    object-fit: cover;
+  }
+
+  .kc-favorites__cover--empty {
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    background: var(--surface-raised);
+    color: var(--ink-muted);
+    font: 400 12px/16px var(--font-sans);
+    text-align: center;
+  }
+
+  .kc-favorites__caption {
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+  }
+</style>

@@ -57,9 +57,20 @@ export interface Favorite {
   href?: string;
 }
 
+export const USES_ICONS = ['laptop', 'keyboard', 'mouse', 'monitor', 'desktop', 'headphones', 'other'] as const;
+export type UsesIcon = (typeof USES_ICONS)[number];
+
 export interface UsesItem {
   name: string;
-  category: string;
+  /** El modelo o el tipo: "M4 Pro", "Keyboard"… */
+  detail: string;
+  icon: UsesIcon;
+}
+
+export interface Uses {
+  /** Foto del escritorio: una imagen local o la URL de una subida a Atril. */
+  photo?: { src: ImageMetadata | string; alt: string };
+  items: UsesItem[];
 }
 
 export interface StackGroup {

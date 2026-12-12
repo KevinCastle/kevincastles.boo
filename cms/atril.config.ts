@@ -92,16 +92,30 @@ export default defineConfig({
     uses: {
       type: 'single',
       label: 'Lo que uso',
+      description: 'La card "What I use": una foto del escritorio y la lista de equipos.',
       fields: {
-        hardware: f.list({
-          label: 'Hardware',
+        photo: f.image({ label: 'Foto', help: 'Se recorta al centro. Escribe el texto alternativo al subirla.' }),
+        items: f.list({
+          label: 'Equipos',
           itemLabel: 'name',
-          fields: { name: f.text({ label: 'Nombre', required: true }), category: f.text({ label: 'Categoría', required: true }) },
-        }),
-        software: f.list({
-          label: 'Software',
-          itemLabel: 'name',
-          fields: { name: f.text({ label: 'Nombre', required: true }), category: f.text({ label: 'Categoría', required: true }) },
+          max: 6,
+          fields: {
+            name: f.text({ label: 'Nombre', required: true }),
+            detail: f.text({ label: 'Detalle', help: 'El modelo o el tipo, por ejemplo "M4 Pro" o "Teclado".' }),
+            icon: f.select({
+              label: 'Ícono',
+              localized: false,
+              options: {
+                laptop: 'Notebook',
+                keyboard: 'Teclado',
+                mouse: 'Mouse',
+                monitor: 'Monitor',
+                desktop: 'PC de escritorio',
+                headphones: 'Audífonos',
+                other: 'Otro',
+              },
+            }),
+          },
         }),
       },
     },

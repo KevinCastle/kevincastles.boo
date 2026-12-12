@@ -26,6 +26,7 @@
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-muted-raised: var(--ink-muted-raised);
   --color-amber: var(--amber);
   --color-on-amber: var(--on-amber);
   --color-amber-ink: var(--amber-ink);
@@ -179,6 +180,30 @@
   }
 
   /*
+   * Vidrio elevado: la card más importante de la vista (en la home, el intro).
+   * Más opaco, con brillo superior. Máximo uno por vista.
+   */
+  .kc-glass--raised {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 45%),
+      var(--glass-raised);
+    border-color: var(--glass-raised-border);
+    box-shadow: var(--shadow-glass-raised);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .kc-glass--raised {
+      background: var(--surface-raised);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .kc-glass--raised {
+      background: var(--surface-raised);
+    }
+  }
+
+  /*
    * Píldora de liquid glass (nav, CTA final): el vidrio frosted más un brillo
    * superior. El filtro SVG de refracción se suma como mejora progresiva.
    */
@@ -235,6 +260,17 @@
     background: var(--amber);
     border: 1px solid var(--amber);
     color: var(--on-amber);
+  }
+
+  /* Acento secundario: relleno violeta, una sola card por vista (en la home, Stack). */
+  .kc-card--violet {
+    background: var(--violet);
+    border: 1px solid var(--violet);
+    color: var(--on-violet);
+  }
+
+  .kc-card--violet :focus-visible {
+    outline-color: var(--on-violet);
   }
 
   .kc-card--link {
@@ -444,6 +480,32 @@
     display: none;
   }
 
+  /* Modo drag: sin flechas, la pista se arrastra con el mouse y se desvanece en los bordes. */
+  .kc-carousel__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-muted);
+    text-transform: lowercase;
+  }
+
+  .kc-carousel[data-controls="drag"] .kc-carousel__track {
+    gap: 18px;
+    cursor: grab;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  }
+
+  .kc-carousel[data-controls="drag"] .kc-carousel__track[data-dragging] {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+
+  .kc-carousel[data-controls="drag"] .kc-carousel__slide {
+    scroll-snap-align: center;
+  }
+
   .kc-carousel__slide {
     flex: 0 0 auto;
     margin: 0;
@@ -471,7 +533,7 @@
 
   .kc-carousel__dot[data-active] {
     width: 20px;
-    background: var(--ink);
+    background: var(--amber);
   }
 
   .kc-carousel[data-tone="accent"] .kc-carousel__dot {

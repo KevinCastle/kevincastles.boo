@@ -2,14 +2,16 @@
 import type { HTMLAttributes } from 'astro/types';
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr';
 
-type Tone = 'glass' | 'solid' | 'accent';
+type Tone = 'glass' | 'raised' | 'solid' | 'accent' | 'violet';
 type Tag = 'div' | 'section' | 'article' | 'aside' | 'li';
 
 interface Props extends Omit<HTMLAttributes<'div'>, 'class'> {
   /**
    * glass: vidrio frosted, la card por defecto de la home (siempre sobre .kc-backdrop).
+   * raised: vidrio elevado para la card más importante de la vista. Una sola.
    * solid: superficie sólida, para texto largo.
    * accent: relleno ámbar. Una sola por vista.
+   * violet: acento secundario violeta. Una sola por vista y nunca junto a otra violeta.
    */
   tone?: Tone;
   /** Si se pasa, toda la card es un <a> y lleva la flecha. Nada de links anidados adentro. */
@@ -35,9 +37,11 @@ const {
 
 const classes = [
   'kc-card',
-  tone === 'glass' && 'kc-glass',
+  (tone === 'glass' || tone === 'raised') && 'kc-glass',
+  tone === 'raised' && 'kc-glass--raised',
   tone === 'solid' && 'kc-card--solid',
   tone === 'accent' && 'kc-card--accent',
+  tone === 'violet' && 'kc-card--violet',
   href && 'kc-card--link',
   tvStatic && 'kc-static',
   className,

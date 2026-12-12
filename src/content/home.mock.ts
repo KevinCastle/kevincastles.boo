@@ -10,9 +10,10 @@ import type {
   Profile,
   Project,
   StackGroup,
-  UsesItem,
+  Uses,
   Weather,
 } from './types';
+import deskPhoto from '../assets/images/desk-keyboard.webp';
 
 export const profile: Profile = {
   name: 'Kevin Castillo',
@@ -100,16 +101,14 @@ export const favorites: Favorite[] = [
   { title: '[Title]', kind: '[Favorite]' },
 ];
 
-export const uses: { hardware: UsesItem[]; software: UsesItem[] } = {
-  hardware: [
-    { name: 'NuPhy keyboard', category: 'Keyboard' },
-    { name: '[Laptop]', category: 'Laptop' },
-    { name: '[Monitor]', category: 'Display' },
-  ],
-  software: [
-    { name: 'Claude Code', category: 'AI' },
-    { name: 'Obsidian', category: 'Notes' },
-    { name: 'pnpm · TablePlus', category: 'Tooling' },
+export const uses: Uses = {
+  photo: { src: deskPhoto, alt: 'NuPhy keyboard being rebuilt, with switches scattered on the desk' },
+  items: [
+    { name: 'MacBook Pro', detail: 'M4 Pro', icon: 'laptop' },
+    { name: 'NuPhy keyboard', detail: 'Keyboard', icon: 'keyboard' },
+    { name: '[Mouse]', detail: 'Mouse', icon: 'mouse' },
+    { name: 'Ultrawide monitor', detail: '3440×1440 · 100Hz', icon: 'monitor' },
+    { name: 'Gaming PC', detail: 'Ryzen 5 7500F · RTX 4060', icon: 'desktop' },
   ],
 };
 

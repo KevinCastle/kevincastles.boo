@@ -110,15 +110,13 @@ export default {
   ],
 
   uses: {
-    hardware: [
-      { name: t('NuPhy keyboard', 'Teclado NuPhy'), category: t('Keyboard', 'Teclado') },
-      { name: t('[Laptop]', ''), category: t('Laptop', 'Notebook') },
-      { name: t('[Monitor]', ''), category: t('Display', 'Pantalla') },
-    ],
-    software: [
-      { name: t('Claude Code', 'Claude Code'), category: t('AI', 'IA') },
-      { name: t('Obsidian', 'Obsidian'), category: t('Notes', 'Notas') },
-      { name: t('pnpm · TablePlus', 'pnpm · TablePlus'), category: t('Tooling', 'Herramientas') },
+    // La foto se sube desde el panel: el seed no carga imágenes.
+    items: [
+      { name: t('MacBook Pro', 'MacBook Pro'), detail: t('M4 Pro', 'M4 Pro'), icon: 'laptop' },
+      { name: t('NuPhy keyboard', 'Teclado NuPhy'), detail: t('Keyboard', 'Teclado'), icon: 'keyboard' },
+      { name: t('[Mouse]', ''), detail: t('Mouse', 'Mouse'), icon: 'mouse' },
+      { name: t('Ultrawide monitor', 'Monitor ultrawide'), detail: t('3440×1440 · 100Hz', '3440×1440 · 100Hz'), icon: 'monitor' },
+      { name: t('Gaming PC', 'PC gamer'), detail: t('Ryzen 5 7500F · RTX 4060', 'Ryzen 5 7500F · RTX 4060'), icon: 'desktop' },
     ],
   },
 

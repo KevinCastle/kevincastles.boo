@@ -22,7 +22,7 @@ const { locale, profile, class: className } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<BentoCard as="section" class:list={['gap-4', className]} aria-labelledby="intro-title">
+<BentoCard as="section" tone="raised" class:list={['gap-4', className]} aria-labelledby="intro-title">
   <Image
     src={avatar}
     alt={t('intro.avatarAlt')}
@@ -35,7 +35,7 @@ const t = useTranslations(locale);
   />
   <div class="flex flex-col gap-2">
     <h1 id="intro-title" class="text-h1">{profile.greeting}</h1>
-    <p class="text-lead text-ink-muted">
+    <p class="text-lead text-ink-muted-raised">
       {
         profile.summary.map((part) =>
           part.href ? <a href={part.href}>{part.text}</a> : part.highlight ? <span class="text-ink">{part.text}</span> : part.text,

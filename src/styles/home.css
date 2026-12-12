@@ -1,7 +1,7 @@
 /*
  * Layout de la home. Se adapta al ancho del contenedor (container queries),
  * según la sección "Responsive" del sistema de diseño:
- *   < 600     una columna (dos para clima + 2015), en el orden del mockup mobile
+ *   < 600     una columna (dos para clima + 2015), en el orden del mockup mobile, mapa incluido
  *   600–899   la columna izquierda arriba, grilla de 2 columnas
  *   900–1199  columna izquierda al costado, grilla de 2 columnas
  *   ≥ 1200    columna izquierda al costado, grilla de 4 columnas
@@ -33,15 +33,14 @@
   .kc-home .kc-a-status { order: 2; }
   .kc-home .kc-a-weather { order: 3; grid-column: span 1; }
   .kc-home .kc-a-since { order: 4; grid-column: span 1; }
-  .kc-home .kc-a-cases { order: 5; }
-  .kc-home .kc-a-experience { order: 6; }
-  .kc-home .kc-a-activity { order: 7; }
-  .kc-home .kc-a-favorites { order: 8; }
-  .kc-home .kc-a-stack { order: 9; }
-  .kc-home .kc-a-uses { order: 10; }
-  .kc-home .kc-a-facts { order: 11; }
-  /* El mockup mobile no lleva mapa. */
-  .kc-home .kc-a-map { display: none; }
+  .kc-home .kc-a-map { order: 5; min-height: 150px; }
+  .kc-home .kc-a-cases { order: 6; }
+  .kc-home .kc-a-stack { order: 7; }
+  .kc-home .kc-a-experience { order: 8; }
+  .kc-home .kc-a-activity { order: 9; }
+  .kc-home .kc-a-favorites { order: 10; }
+  .kc-home .kc-a-uses { order: 11; }
+  .kc-home .kc-a-facts { order: 12; }
 
   @container home (width >= 600px) {
     .kc-home__layout {
@@ -73,7 +72,7 @@
     }
 
     .kc-home .kc-a-map {
-      display: flex;
+      min-height: 176px;
     }
   }
 

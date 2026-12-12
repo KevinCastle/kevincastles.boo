@@ -1,5 +1,6 @@
 ---
 import BentoCard from '../ui/BentoCard.astro';
+import FunFactsIsland from '../islands/FunFacts';
 import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -12,9 +13,84 @@ const { locale, facts, class: className } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<BentoCard as="section" class:list={['gap-3', className]} aria-labelledby="fun-facts-title">
-  <h2 id="fun-facts-title" class="font-mono text-label text-ink-muted uppercase">{t('funFacts.title')}</h2>
-  <ul class="flex list-disc flex-col gap-1 pl-5 text-body">
-    {facts.map((fact) => <li>{fact}</li>)}
-  </ul>
+<BentoCard as="section" class:list={['kc-facts-card', className]} aria-labelledby="fun-facts-title">
+  <FunFactsIsland
+    client:visible
+    facts={facts}
+    title={t('funFacts.title')}
+    nextLabel={t('funFacts.next')}
+    positionTemplate={t('funFacts.position')}
+  />
 </BentoCard>
+
+<style is:global>
+  .kc-facts-card {
+    min-height: 200px;
+  }
+
+  .kc-facts {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .kc-facts__body {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .kc-facts__number {
+    flex: 0 0 auto;
+    color: var(--amber-ink);
+    font: 600 32px/36px var(--font-mono);
+  }
+
+  .kc-facts__text {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.005em;
+  }
+
+  .kc-facts__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--line);
+    transition: width var(--duration-base) var(--ease-standard);
+  }
+
+  .kc-facts__dot[data-active] {
+    width: 20px;
+    background: var(--amber);
+  }
+
+  .kc-facts__next {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--ink);
+    font: 600 14px/1 var(--font-sans);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .kc-facts__next:hover {
+    background: var(--surface-sunken);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kc-facts__dot {
+      transition: none;
+    }
+  }
+</style>
