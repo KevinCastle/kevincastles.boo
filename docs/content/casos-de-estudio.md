@@ -11,6 +11,8 @@ La versión en inglés es la misma de `src/content/projects.mock.ts`.
 2. **Orden de los proyectos** en el panel, que es el orden del carrusel: TataCare, Atril, CitadelUI,
    Carolina Cerón y Easy Email Studio.
 3. **El slug de Email builder** se mantiene como `email-builder`; solo cambia el nombre visible.
+4. **Actualizar el correo** en el perfil (campo **Correo**): `kevinacastles@gmail.com`. Es igual en los dos
+   idiomas. Cambiar el código no basta: el sitio publicado lee el correo desde Atril.
 
 ## Cómo leer este documento
 

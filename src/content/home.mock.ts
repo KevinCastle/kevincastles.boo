@@ -29,7 +29,7 @@ export const profile: Profile = {
   github: 'https://github.com/KevinCastle',
   githubLogin: 'KevinCastle',
   linkedin: 'https://linkedin.com/in/kevincastillo-dev',
-  email: 'kevcastlesboo@gmail.com',
+  email: 'kevinacastles@gmail.com',
   // TODO: agregar el PDF generado con RenderCV.
   cvUrl: '/cv/kevin-castillo-cv.pdf',
   status: 'open to opportunities',

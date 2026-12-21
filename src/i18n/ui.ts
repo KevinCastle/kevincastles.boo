@@ -11,10 +11,6 @@ export const ui = {
     'meta.title': 'Kevin Castillo — Frontend engineer',
     'meta.description':
       'Frontend engineer in Santiago, Chile. Design systems, Smart TV apps and fast, accessible web apps.',
-    'nav.label': 'Main',
-    'nav.home': 'Home',
-    'nav.projects': 'Projects',
-    'nav.cv': 'CV',
     'lang.switch': 'Switch to Spanish',
     'theme.switch': 'Switch theme',
     'intro.avatarAlt': 'Kevin Castillo',
@@ -119,10 +115,6 @@ export const ui = {
     'meta.title': 'Kevin Castillo — Ingeniero frontend',
     'meta.description':
       'Ingeniero frontend en Santiago, Chile. Design systems, apps para Smart TV y aplicaciones web rápidas y accesibles.',
-    'nav.label': 'Principal',
-    'nav.home': 'Inicio',
-    'nav.projects': 'Proyectos',
-    'nav.cv': 'CV',
     'lang.switch': 'Cambiar a inglés',
     'theme.switch': 'Cambiar tema',
     'intro.avatarAlt': 'Kevin Castillo',

@@ -23,7 +23,7 @@ export default {
     github: 'https://github.com/KevinCastle',
     githubLogin: 'KevinCastle',
     linkedin: 'https://linkedin.com/in/kevincastillo-dev',
-    email: 'kevcastlesboo@gmail.com',
+    email: 'kevinacastles@gmail.com',
   },
 
   experience: [
