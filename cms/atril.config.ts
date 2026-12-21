@@ -16,6 +16,10 @@ export default defineConfig({
       description: 'La tarjeta de presentación, el estado y los enlaces.',
       fields: {
         name: f.text({ label: 'Nombre', required: true, localized: false }),
+        avatar: f.image({
+          label: 'Foto',
+          help: 'Cuadrada, de unos 500×500. Se muestra recortada en círculo. Si la dejas vacía, el sitio usa la que trae el código.',
+        }),
         greeting: f.text({ label: 'Saludo', required: true, max: 40 }),
         summary: f.richtext({
           label: 'Bajada',

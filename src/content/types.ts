@@ -11,6 +11,8 @@ export interface Link {
 
 export interface Profile {
   name: string;
+  /** Foto subida a Atril. Sin ella, va la de `src/assets/images/avatar.webp`. */
+  avatar?: { src: string; alt: string };
   greeting: string;
   /** Bajada del intro. Las partes con `highlight` van en ink; `href` las vuelve link. */
   summary: Array<{ text: string; highlight?: boolean; href?: string }>;
