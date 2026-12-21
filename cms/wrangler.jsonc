@@ -7,6 +7,10 @@
   "triggers": { "crons": ["0 10 * * *"] },
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["global_fetch_strictly_public"],
+  // Cloudflare crea el registro DNS y el certificado del subdominio al desplegar.
+  "routes": [{ "pattern": "cms.kevcastles.com", "custom_domain": true }],
+  // Con rutas propias, workers.dev se apaga si no se pide: ahí sigue conectado el asistente (MCP).
+  "workers_dev": true,
   // El esquema de este sitio y sus rutas propias (.atril/ lo arma el comando atril).
   "alias": {
     "atril-site-config": "./atril.config.ts",
