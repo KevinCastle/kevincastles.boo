@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--port", "4321"],
       "port": 4321
+    },
+    {
+      "name": "astro-dev-mock",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["ATRIL_URL=", "npm", "run", "dev", "--", "--port", "4321"],
+      "port": 4321
     }
   ]
 }

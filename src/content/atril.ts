@@ -10,7 +10,7 @@
 import { ATRIL_URL } from 'astro:env/server';
 import type { Locale } from '../i18n/ui';
 import * as mock from './home.mock';
-import { USES_ICONS, type Experience, type Favorite, type Profile, type Project, type StackGroup, type Uses, type UsesIcon } from './types';
+import { CASE_SECTION_KINDS, USES_ICONS, type CaseSection, type CaseSectionKind, type Experience, type Favorite, type Profile, type Project, type StackGroup, type Uses, type UsesIcon } from './types';
 
 export interface HomeContent {
   profile: Profile;
@@ -91,6 +91,41 @@ interface AtrilProject {
   stack: { tech: string }[];
   repoUrl: string;
   demoUrl: string;
+  facts?: { label: string; value: string }[];
+  cover?: AtrilImage | null;
+  highlights?: { text: string }[];
+  sections?: AtrilSection[];
+}
+
+interface AtrilSection {
+  kind: string;
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  images?: { image: AtrilImage | null; caption?: string }[];
+  quote?: string;
+  cite?: string;
+  stats?: { value: string; label: string }[];
+}
+
+const sectionKind = (kind: string): CaseSectionKind =>
+  (CASE_SECTION_KINDS as readonly string[]).includes(kind) ? (kind as CaseSectionKind) : 'text';
+
+/** Quita lo vacío: el panel guarda "" en los campos sin llenar. */
+function caseSection(s: AtrilSection): CaseSection {
+  const images = (s.images ?? []).flatMap(({ image, caption }) =>
+    image ? [{ src: image.url, alt: image.alt, ...(caption ? { caption } : {}) }] : [],
+  );
+  return {
+    kind: sectionKind(s.kind),
+    ...(s.eyebrow ? { eyebrow: s.eyebrow } : {}),
+    ...(s.heading ? { heading: s.heading } : {}),
+    ...(s.body && s.body !== '<p></p>' ? { body: s.body } : {}),
+    ...(images.length ? { images } : {}),
+    ...(s.quote ? { quote: s.quote } : {}),
+    ...(s.cite ? { cite: s.cite } : {}),
+    ...(s.stats?.length ? { stats: s.stats } : {}),
+  };
 }
 
 interface AtrilFavorite {
@@ -159,8 +194,12 @@ async function load(base: string, locale: Locale): Promise<HomeContent> {
       skillsTitle: pr.skillsTitle,
       summary: pr.summary,
       stack: pr.stack.map((s) => s.tech),
-      repoUrl: pr.repoUrl,
+      ...(pr.repoUrl ? { repoUrl: pr.repoUrl } : {}),
       ...(pr.demoUrl ? { demoUrl: pr.demoUrl } : {}),
+      ...(pr.facts?.length ? { facts: pr.facts } : {}),
+      ...(pr.cover ? { cover: { src: pr.cover.url, alt: pr.cover.alt } } : {}),
+      ...(pr.highlights?.length ? { highlights: pr.highlights.map((h) => h.text) } : {}),
+      ...(pr.sections?.length ? { sections: pr.sections.map(caseSection) } : {}),
     })),
     favorites: favorites.map(({ data: f }) => ({
       title: f.title,

@@ -44,7 +44,7 @@ const content: TerminalContent = {
     name: project.name,
     skillsTitle: project.skillsTitle,
     href: `${projectsBase}/${project.slug}`,
-    repoUrl: project.repoUrl,
+    ...(project.repoUrl ? { repoUrl: project.repoUrl } : {}),
   })),
   email: profile.email,
   github: profile.github,

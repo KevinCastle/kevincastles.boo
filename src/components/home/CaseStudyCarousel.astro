@@ -37,7 +37,7 @@ const projectsBase = locale === 'en' ? '/projects' : '/es/projects';
           label={formatPosition(t('slide.position'), index + 1, projects.length)}
           class="flex flex-col gap-3"
         >
-          <p class="font-pixel text-feature-sm">{project.name}</p>
+          <p class="font-pixel text-feature-sm" style={`view-transition-name: case-${project.slug}`}>{project.name}</p>
           <h3 class="text-h3">{project.skillsTitle}</h3>
           <p class="text-body-sm">{project.summary}</p>
           <ul class="flex flex-wrap gap-1.5" aria-label="Stack">
@@ -53,11 +53,13 @@ const projectsBase = locale === 'en' ? '/projects' : '/es/projects';
               <span class="sr-only">: {project.name}</span>
               <ArrowRightIcon size={16} aria-hidden="true" />
             </Button>
-            <Button href={project.repoUrl} external>
-              <GithubLogoIcon slot="icon" size={16} aria-hidden="true" />
-              GitHub
-              <span class="sr-only">: {project.name}</span>
-            </Button>
+            {project.repoUrl && (
+              <Button href={project.repoUrl} external>
+                <GithubLogoIcon slot="icon" size={16} aria-hidden="true" />
+                GitHub
+                <span class="sr-only">: {project.name}</span>
+              </Button>
+            )}
           </div>
         </CarouselSlide>
       ))
