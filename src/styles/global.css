@@ -99,6 +99,21 @@
   }
 }
 
+/*
+ * Transiciones entre páginas del navegador (sin JS): el nombre de un proyecto pasa de la card de
+ * la home al título de su caso de estudio. Sin soporte o con movimiento reducido, se navega normal.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--duration-slow);
+    animation-timing-function: var(--ease-standard);
+  }
+}
+
 @layer base {
   html {
     color-scheme: dark;

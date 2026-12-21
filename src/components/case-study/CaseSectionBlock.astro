@@ -1,0 +1,82 @@
+---
+/**
+ * Una sección del caso de estudio. El tipo decide la forma; los campos que no use su tipo se
+ * ignoran. Las secciones con imágenes o cifras salen de la columna de lectura (`kc-case__wide`).
+ */
+import CaseFigure from './CaseFigure.astro';
+import type { CaseSection } from '../../content/types';
+
+interface Props {
+  section: CaseSection;
+  id: string;
+}
+
+const { section, id } = Astro.props;
+const { kind, eyebrow, heading, body, images = [], quote, cite, stats = [] } = section;
+const headingId = heading ? `${id}-title` : undefined;
+---
+
+{
+  kind === 'quote' ? (
+    quote && (
+      <figure class="kc-case-quote" id={id}>
+        <blockquote>
+          <p>{quote}</p>
+        </blockquote>
+        {cite && <figcaption>{cite}</figcaption>}
+      </figure>
+    )
+  ) : (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      class:list={[
+        'kc-case-section',
+        `kc-case-section--${kind}`,
+        (kind === 'split' || kind === 'stats' || (kind === 'media' && images.length > 0)) && 'kc-case__wide',
+      ]}
+    >
+      {kind === 'split' ? (
+        <>
+          <div class="kc-case-section__text">
+            {eyebrow && <p class="kc-case-eyebrow">{eyebrow}</p>}
+            {heading && <h2 id={headingId} class="text-h2">{heading}</h2>}
+            {body && <div class="kc-prose" set:html={body} />}
+          </div>
+          {images[0] && <CaseFigure image={images[0]} maxWidth={540} />}
+        </>
+      ) : (
+        <>
+          {(eyebrow || heading) && (
+            <header class="kc-case-section__head">
+              {eyebrow && <p class="kc-case-eyebrow">{eyebrow}</p>}
+              {heading && <h2 id={headingId} class="text-h2">{heading}</h2>}
+            </header>
+          )}
+
+          {(kind === 'text' || kind === 'callout') && body && <div class="kc-prose" set:html={body} />}
+
+          {kind === 'media' && images.length === 1 && <CaseFigure image={images[0]} maxWidth={1080} />}
+          {kind === 'media' && images.length > 1 && (
+            <div class:list={['kc-case-gallery', images.length >= 3 && 'kc-case-gallery--3']}>
+              {images.map((image) => (
+                <CaseFigure image={image} maxWidth={images.length >= 3 ? 360 : 540} />
+              ))}
+            </div>
+          )}
+
+          {kind === 'stats' && stats.length > 0 && (
+            <dl class="kc-case-stats">
+              {stats.map((stat) => (
+                <div>
+                  <dt>{stat.label}</dt>
+                  <dd>{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </>
+      )}
+    </section>
+  )
+}
