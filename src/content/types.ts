@@ -24,7 +24,10 @@ export interface Profile {
   githubLogin: string;
   linkedin: string;
   email: string;
+  /** Dirección del PDF en el sitio (ver `src/lib/cv.ts`). */
   cvUrl: string;
+  /** El PDF subido a Atril, si hay; se copia al sitio en el build. */
+  cvSource?: string;
   status: string;
   codingSince: number;
   codingSinceNote: string;

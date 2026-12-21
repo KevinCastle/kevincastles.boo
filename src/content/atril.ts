@@ -68,7 +68,8 @@ interface AtrilProfile {
   status: string;
   codingSince: number | null;
   codingSinceNote: string;
-  cvUrl: string;
+  /** PDF subido al panel. */
+  cv?: { url: string } | null;
   github: string;
   githubLogin: string;
   linkedin: string;
@@ -175,7 +176,8 @@ async function load(base: string, locale: Locale): Promise<HomeContent> {
       githubLogin: p.githubLogin,
       linkedin: p.linkedin,
       email: p.email,
-      cvUrl: p.cvUrl,
+      cvUrl: `${locale === 'en' ? '' : `/${locale}`}/cv/kevin-castillo-cv.pdf`,
+      ...(p.cv ? { cvSource: p.cv.url } : {}),
       status: p.status,
       codingSince: p.codingSince ?? mock.profile.codingSince,
       codingSinceNote: p.codingSinceNote,
