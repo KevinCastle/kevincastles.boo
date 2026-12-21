@@ -13,6 +13,8 @@ La versión en inglés es la misma de `src/content/projects.mock.ts`.
 3. **El slug de Email builder** se mantiene como `email-builder`; solo cambia el nombre visible.
 4. **Actualizar el correo** en el perfil (campo **Correo**): `kevinacastles@gmail.com`. Es igual en los dos
    idiomas. Cambiar el código no basta: el sitio publicado lee el correo desde Atril.
+5. **Subir la foto** en el perfil (campo **Foto**), después de desplegar el CMS. Es opcional: si queda vacía, el sitio
+   usa `src/assets/images/avatar.webp`.
 
 ## Cómo leer este documento
 

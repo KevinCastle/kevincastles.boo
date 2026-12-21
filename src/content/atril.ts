@@ -60,6 +60,7 @@ interface AtrilImage {
 
 interface AtrilProfile {
   name: string;
+  avatar?: AtrilImage | null;
   greeting: string;
   summary: string;
   location: string;
@@ -165,6 +166,7 @@ async function load(base: string, locale: Locale): Promise<HomeContent> {
   return {
     profile: {
       name: p.name,
+      ...(p.avatar ? { avatar: { src: p.avatar.url, alt: p.avatar.alt } } : {}),
       greeting: p.greeting,
       summary: summaryParts(p.summary),
       location: p.location,
