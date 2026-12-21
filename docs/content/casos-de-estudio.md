@@ -15,6 +15,9 @@ La versión en inglés es la misma de `src/content/projects.mock.ts`.
    idiomas. Cambiar el código no basta: el sitio publicado lee el correo desde Atril.
 5. **Subir la foto** en el perfil (campo **Foto**), después de desplegar el CMS. Es opcional: si queda vacía, el sitio
    usa `src/assets/images/avatar.webp`.
+6. **Subir el CV** en el perfil (campo **CV (PDF)**), después de desplegar el CMS. Sube la versión sin teléfono: los PDF
+   reemplazados siguen disponibles para quien tenga el enlace directo. Si queda vacío, el sitio usa
+   `src/assets/cv/kevin-castillo-cv.pdf`.
 
 ## Cómo leer este documento
 

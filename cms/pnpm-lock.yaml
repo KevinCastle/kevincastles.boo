@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       atril-cms:
-        specifier: ^0.3.0
-        version: 0.3.0(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rolldown@1.4.0)
+        specifier: ^0.4.0
+        version: 0.4.0(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rolldown@1.4.0)
 
 packages:
 
@@ -846,8 +846,8 @@ packages:
   asynckit@0.4.0:
     resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
 
-  atril-cms@0.3.0:
-    resolution: {integrity: sha512-K85A9EXGqp777damNpxGV2U9HlsvzmkmcZD0KRGTXMNz7boNM3ixAiCV7xEJWMI5+FAjVuGqOnm0QobCWsQf6A==}
+  atril-cms@0.4.0:
+    resolution: {integrity: sha512-V34UiPPLxm96mrv4PzHSf5uwuLeSwQUiaGZi1WtXW/h5KV/afe9Zpofaswqi6II7QyiZXIgXw1U8GTxYVF2SAg==}
     engines: {node: '>=22.18'}
     hasBin: true
 
@@ -2154,7 +2154,7 @@ snapshots:
 
   asynckit@0.4.0: {}
 
-  atril-cms@0.3.0(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rolldown@1.4.0):
+  atril-cms@0.4.0(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rolldown@1.4.0):
     dependencies:
       '@cloudflare/workers-oauth-provider': 1.4.2
       '@cloudflare/workers-types': 5.20261209.1

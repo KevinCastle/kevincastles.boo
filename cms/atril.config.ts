@@ -31,7 +31,11 @@ export default defineConfig({
         status: f.text({ label: 'Estado', max: 40, help: 'Lo que aparece en status.sh.' }),
         codingSince: f.number({ label: 'Programando desde (año)', min: 1990, max: 2100 }),
         codingSinceNote: f.text({ label: 'Nota bajo el año', max: 80 }),
-        cvUrl: f.url({ label: 'CV (PDF)', localized: true, help: 'Puede ser distinto por idioma.' }),
+        cv: f.file({
+          label: 'CV (PDF)',
+          localized: true,
+          help: 'Puede ser distinto por idioma. Queda público: que no tenga tu teléfono. Si lo dejas vacío, el sitio usa el que trae el código.',
+        }),
         github: f.url({ label: 'GitHub' }),
         githubLogin: f.text({ label: 'Usuario de GitHub', localized: false, help: 'Para la actividad de contribuciones.' }),
         linkedin: f.url({ label: 'LinkedIn' }),
