@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CaseStudyPage from '../../../components/case-study/CaseStudyPage.astro';
+import { getHomeContent } from '../../../content/atril';
+
+export const getStaticPaths = (async () => {
+  const { projects } = await getHomeContent('es');
+  return projects.map((project) => ({ params: { slug: project.slug } }));
+}) satisfies GetStaticPaths;
+
+const { slug } = Astro.params;
+---
+
+<CaseStudyPage locale="es" slug={slug} />

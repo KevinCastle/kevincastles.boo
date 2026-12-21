@@ -19,11 +19,10 @@ export default {
     status: t('open to opportunities', 'abierto a oportunidades'),
     codingSince: 2015,
     codingSinceNote: t('From a freeCodeCamp meetup to leading frontend.', 'De un meetup de freeCodeCamp a liderar frontend.'),
-    cvUrl: t('/cv/kevin-castillo-cv.pdf', ''),
     github: 'https://github.com/KevinCastle',
     githubLogin: 'KevinCastle',
     linkedin: 'https://linkedin.com/in/kevincastillo-dev',
-    email: 'kevcastlesboo@gmail.com',
+    email: 'kevinacastles@gmail.com',
   },
 
   experience: [

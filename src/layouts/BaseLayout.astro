@@ -6,9 +6,11 @@ interface Props {
   description: string;
   lang?: 'en' | 'es';
   noindex?: boolean;
+  /** Fondo liso, sin glows ni grano: para páginas de lectura larga. */
+  flat?: boolean;
 }
 
-const { title, description, lang = 'en', noindex = false } = Astro.props;
+const { title, description, lang = 'en', noindex = false, flat = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -45,7 +47,7 @@ const { title, description, lang = 'en', noindex = false } = Astro.props;
       })();
     </script>
   </head>
-  <body class="kc-backdrop">
+  <body class:list={[!flat && 'kc-backdrop']}>
     <slot />
   </body>
 </html>

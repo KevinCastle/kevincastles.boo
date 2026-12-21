@@ -11,6 +11,8 @@ export interface Link {
 
 export interface Profile {
   name: string;
+  /** Foto subida a Atril. Sin ella, va la de `src/assets/images/avatar.webp`. */
+  avatar?: { src: string; alt: string };
   greeting: string;
   /** Bajada del intro. Las partes con `highlight` van en ink; `href` las vuelve link. */
   summary: Array<{ text: string; highlight?: boolean; href?: string }>;
@@ -22,7 +24,10 @@ export interface Profile {
   githubLogin: string;
   linkedin: string;
   email: string;
+  /** Dirección del PDF en el sitio (ver `src/lib/cv.ts`). */
   cvUrl: string;
+  /** El PDF subido a Atril, si hay; se copia al sitio en el build. */
+  cvSource?: string;
   status: string;
   codingSince: number;
   codingSinceNote: string;
@@ -46,8 +51,43 @@ export interface Project {
   skillsTitle: string;
   summary: string;
   stack: string[];
-  repoUrl: string;
+  /** Sin repo público (proyectos privados) no hay botón de GitHub. */
+  repoUrl?: string;
   demoUrl?: string;
+  /** Datos de la página del caso de estudio. Todo opcional: lo que falte, no se muestra. */
+  /** Ficha: pares libres como Año, Rol, Plataforma, Duración o Estado. */
+  facts?: { label: string; value: string }[];
+  cover?: CaseImage;
+  /** Resultados clave: 3 o 4 frases cortas. */
+  highlights?: string[];
+  /** El cuerpo del caso, en bloques que se combinan libremente. */
+  sections?: CaseSection[];
+}
+
+export interface CaseImage {
+  src: ImageMetadata | string;
+  alt: string;
+  caption?: string;
+}
+
+/**
+ * text: título y texto. split: texto con una imagen al lado. media: una imagen ancha o una
+ * galería. quote: una cita destacada. callout: un recuadro (una decisión, algo que aprendí).
+ * stats: cifras reales y medibles, nunca inventadas.
+ */
+export const CASE_SECTION_KINDS = ['text', 'split', 'media', 'quote', 'callout', 'stats'] as const;
+export type CaseSectionKind = (typeof CASE_SECTION_KINDS)[number];
+
+export interface CaseSection {
+  kind: CaseSectionKind;
+  eyebrow?: string;
+  heading?: string;
+  /** HTML del texto enriquecido de Atril. */
+  body?: string;
+  images?: CaseImage[];
+  quote?: string;
+  cite?: string;
+  stats?: { value: string; label: string }[];
 }
 
 export interface Favorite {

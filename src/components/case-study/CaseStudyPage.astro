@@ -1,0 +1,634 @@
+---
+/**
+ * Página de un caso de estudio (/projects/[slug] y /es/projects/[slug]).
+ *
+ * Minimalista: sin header ni cards, fondo liso y texto en una columna de ~46rem. Una X de vidrio
+ * vuelve al portafolio y el nombre del proyecto llega animado desde su card en la home (View
+ * Transitions, ver global.css). Desde 1100px un índice lateral sigue la lectura.
+ *
+ * El cuerpo son secciones de Atril que se combinan libremente (CaseSectionBlock). Todo lo largo es
+ * opcional: lo que no esté cargado no se muestra.
+ */
+import { ArrowUpRightIcon, GithubLogoIcon, LockSimpleIcon, XIcon } from '@phosphor-icons/react/dist/ssr';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteFooter from '../home/SiteFooter.astro';
+import Button from '../ui/Button.astro';
+import Tag from '../ui/Tag.astro';
+import CaseFigure from './CaseFigure.astro';
+import CaseSectionBlock from './CaseSectionBlock.astro';
+import { getHomeContent } from '../../content/atril';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const t = useTranslations(locale);
+const { profile, projects } = await getHomeContent(locale);
+
+const index = projects.findIndex((project) => project.slug === slug);
+const project = projects[index];
+if (!project) throw new Error(`No hay un proyecto con slug "${slug}"`);
+const next = projects.length > 1 ? projects[(index + 1) % projects.length] : undefined;
+
+const homeHref = locale === 'en' ? '/' : '/es/';
+const projectsBase = locale === 'en' ? '/projects' : '/es/projects';
+const { facts = [], cover, highlights = [], sections = [] } = project;
+
+/** "Custom sites, stuck owners" → "custom-sites-stuck-owners". */
+const slugify = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const sectionIds = sections.map((section, i) => (section.heading ? slugify(section.heading) || `s${i + 1}` : `s${i + 1}`));
+
+const toc = [
+  { id: 'overview', label: t('caseStudy.overview') },
+  ...(highlights.length ? [{ id: 'highlights', label: t('caseStudy.highlights') }] : []),
+  ...sections.flatMap((section, i) => (section.heading ? [{ id: sectionIds[i], label: section.heading }] : [])),
+];
+---
+
+<BaseLayout title={t('caseStudy.title').replace('{name}', project.name)} description={project.summary} lang={locale} flat>
+  <div class="kc-case">
+    <a href={`${homeHref}#case-studies`} class="kc-btn kc-btn--icon kc-glass kc-case__close" aria-label={t('caseStudy.close')}>
+      <XIcon size={20} aria-hidden="true" />
+    </a>
+
+    <div class="kc-case__layout">
+      {
+        toc.length > 2 && (
+          <nav class="kc-case__toc" aria-label={t('caseStudy.contents')}>
+            <p class="kc-case-eyebrow">{t('caseStudy.contents')}</p>
+            <ol>
+              {toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`} data-toc-link={item.id}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <main class="kc-case__main">
+        <article class="kc-case__article">
+          <header id="overview" class="kc-case__intro" data-toc-target>
+            <p class="font-pixel text-feature-md" style={`view-transition-name: case-${project.slug}`}>{project.name}</p>
+            <h1 class="kc-case__title">{project.skillsTitle}</h1>
+            <p class="text-lead text-ink-muted">{project.summary}</p>
+
+            <ul class="flex flex-wrap gap-1.5" aria-label={t('caseStudy.stack')}>
+              {
+                project.stack.map((tech) => (
+                  <li>
+                    <Tag variant="outline">{tech}</Tag>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="flex flex-wrap items-center gap-2">
+              {
+                project.demoUrl && (
+                  <Button variant="primary" href={project.demoUrl} external>
+                    <ArrowUpRightIcon slot="icon" size={16} aria-hidden="true" />
+                    {t('caseStudy.demo')}
+                  </Button>
+                )
+              }
+              {
+                project.repoUrl ? (
+                  <Button href={project.repoUrl} external>
+                    <GithubLogoIcon slot="icon" size={16} aria-hidden="true" />
+                    {t('caseStudy.code')}
+                  </Button>
+                ) : (
+                  <span class="kc-case__private">
+                    <LockSimpleIcon size={16} aria-hidden="true" />
+                    {t('caseStudy.private')}
+                  </span>
+                )
+              }
+            </div>
+
+            {
+              facts.length > 0 && (
+                <dl class="kc-case__facts">
+                  {facts.map((fact) => (
+                    <div>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )
+            }
+          </header>
+
+          {cover && <CaseFigure image={cover} maxWidth={1080} eager class="kc-case__wide" />}
+
+          {
+            highlights.length > 0 && (
+              <section id="highlights" aria-labelledby="highlights-title" data-toc-target>
+                <h2 id="highlights-title" class="kc-case-eyebrow">
+                  {t('caseStudy.highlights')}
+                </h2>
+                <ol class="kc-case__highlights">
+                  {highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ol>
+              </section>
+            )
+          }
+
+          {sections.map((section, i) => <CaseSectionBlock section={section} id={sectionIds[i]} />)}
+
+          {sections.length === 0 && <p class="text-body text-ink-muted">{t('caseStudy.comingSoon')}</p>}
+
+          {
+            next && (
+              <a href={`${projectsBase}/${next.slug}`} class="kc-case__next">
+                <span class="kc-case-eyebrow">{t('caseStudy.next')}</span>
+                <span class="font-pixel text-feature-sm">{next.name}</span>
+                <span class="text-body-sm text-ink-muted">{next.skillsTitle}</span>
+              </a>
+            )
+          }
+        </article>
+
+        <SiteFooter locale={locale} name={profile.name} />
+      </main>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  /** Marca en el índice la sección que se está leyendo. */
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')].map((link) => [link.dataset.tocLink!, link]),
+  );
+  if (links.size > 0) {
+    const targets = [...links.keys()].flatMap((id) => document.getElementById(id) ?? []);
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        const current = targets.find((target) => visible.has(target.id))?.id;
+        if (!current) return;
+        for (const [id, link] of links) {
+          if (id === current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      },
+      { rootMargin: '-20% 0px -60% 0px' },
+    );
+    targets.forEach((target) => observer.observe(target));
+  }
+</script>
+
+<style is:global>
+  .kc-case {
+    min-height: 100dvh;
+    padding: var(--space-4);
+  }
+
+  @media (width >= 768px) {
+    .kc-case {
+      padding: var(--space-6) var(--space-8);
+    }
+  }
+
+  /* Se queda a la vista mientras se lee: vidrio para que el texto se vea pasar por detrás. */
+  .kc-case__close {
+    position: sticky;
+    top: var(--space-4);
+    z-index: 2;
+    border-radius: var(--radius-full);
+  }
+
+  html {
+    scroll-padding-top: var(--space-16);
+  }
+
+  /*
+   * < 1100: una columna. ≥ 1100: índice a la izquierda y el artículo, que tiene una columna de
+   * lectura de 46rem y un carril extra a la derecha para lo ancho (imágenes, cifras).
+   */
+  .kc-case__layout {
+    max-width: 76rem;
+    margin: var(--space-6) auto 0;
+  }
+
+  .kc-case__toc {
+    display: none;
+  }
+
+  @media (width >= 1100px) {
+    .kc-case__layout {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: var(--space-12);
+      margin-top: calc(-1 * var(--space-8));
+    }
+
+    .kc-case__toc {
+      position: sticky;
+      top: var(--space-16);
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding-top: var(--space-16);
+    }
+  }
+
+  .kc-case__toc ol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    list-style: none;
+    border-left: 1px solid var(--line);
+  }
+
+  .kc-case__toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 6px 0 6px var(--space-3);
+    border-left: 2px solid transparent;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 20px;
+    text-decoration: none;
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .kc-case__toc a:hover {
+    color: var(--ink);
+  }
+
+  .kc-case__toc a[aria-current] {
+    border-left-color: var(--amber-ink);
+    color: var(--ink);
+  }
+
+  .kc-case__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-bottom: var(--space-12);
+  }
+
+  .kc-case__article {
+    display: grid;
+    grid-template-columns: [wide-start content-start] minmax(0, 46rem) [content-end] minmax(0, 1fr) [wide-end];
+    row-gap: var(--space-16);
+  }
+
+  .kc-case__article > * {
+    grid-column: content;
+  }
+
+  .kc-case__article > .kc-case__wide {
+    grid-column: wide;
+  }
+
+  @media (width >= 1100px) {
+    .kc-case__article {
+      padding-top: var(--space-16);
+    }
+  }
+
+  /* Encabezado */
+  .kc-case__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .kc-case__title {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    font-weight: 600;
+    letter-spacing: var(--text-h1--letter-spacing);
+    text-wrap: balance;
+  }
+
+  @media (width >= 768px) {
+    .kc-case__title {
+      font-size: var(--text-display);
+      line-height: var(--text-display--line-height);
+      letter-spacing: var(--text-display--letter-spacing);
+    }
+  }
+
+  .kc-case__private {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  .kc-case__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line);
+  }
+
+  .kc-case__facts dt {
+    color: var(--ink-muted);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    font-weight: 500;
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .kc-case__facts dd {
+    margin-top: var(--space-1);
+    font-weight: 600;
+  }
+
+  /* Antetítulo: etiqueta en ámbar sobre títulos y secciones. */
+  .kc-case-eyebrow {
+    color: var(--amber-ink);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    font-weight: 500;
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+
+  /* Resultados: lista numerada con líneas finas. */
+  .kc-case__highlights {
+    counter-reset: highlight;
+    margin-top: var(--space-4);
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .kc-case__highlights li {
+    counter-increment: highlight;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    font-weight: 600;
+  }
+
+  .kc-case__highlights li::before {
+    content: counter(highlight, decimal-leading-zero);
+    color: var(--amber-ink);
+    font: 500 14px/28px var(--font-mono);
+  }
+
+  /* Imágenes */
+  .kc-case-figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .kc-case-figure__frame {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    background: var(--surface-sunken);
+  }
+
+  .kc-case-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .kc-case-figure figcaption {
+    color: var(--ink-muted);
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+  }
+
+  /* Secciones */
+  .kc-case-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .kc-case-section__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .kc-case-section h2 {
+    text-wrap: balance;
+  }
+
+  .kc-case-section--split {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  /* Una captura vertical (un teléfono) no debe estirar la sección: se achica entera, sin recortar. */
+  .kc-case-section--split .kc-case-figure img {
+    max-height: 36rem;
+    object-fit: contain;
+  }
+
+  .kc-case-section__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  @media (width >= 900px) {
+    .kc-case-section--split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-12);
+    }
+  }
+
+  .kc-case-section--callout {
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--amber-ink);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+  }
+
+  .kc-case-gallery {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (width >= 600px) {
+    .kc-case-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 900px) {
+    .kc-case-gallery--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .kc-case-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+    border-block: 1px solid var(--line);
+  }
+
+  .kc-case-stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+  }
+
+  .kc-case-stats dd {
+    color: var(--amber-ink);
+    font-size: var(--text-feature-md);
+    line-height: var(--text-feature-md--line-height);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .kc-case-stats dt {
+    color: var(--ink-muted);
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+  }
+
+  .kc-case-quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-left: var(--space-6);
+    border-left: 3px solid var(--amber-ink);
+  }
+
+  .kc-case-quote p {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    font-weight: 500;
+    letter-spacing: var(--text-h2--letter-spacing);
+    text-wrap: balance;
+  }
+
+  .kc-case-quote figcaption {
+    color: var(--ink-muted);
+    font-size: var(--text-body-sm);
+  }
+
+  .kc-case__next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .kc-case__next:hover .font-pixel {
+    color: var(--amber-ink);
+  }
+
+  /* El texto enriquecido de Atril: títulos, párrafos, listas, citas y código. */
+  .kc-prose > * + * {
+    margin-top: var(--space-4);
+  }
+
+  .kc-prose h2 {
+    margin-top: var(--space-12);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    font-weight: 600;
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
+
+  .kc-prose h3 {
+    margin-top: var(--space-8);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    font-weight: 600;
+  }
+
+  .kc-prose ul,
+  .kc-prose ol {
+    padding-left: var(--space-5);
+  }
+
+  .kc-prose ul {
+    list-style: disc;
+  }
+
+  .kc-prose ol {
+    list-style: decimal;
+  }
+
+  .kc-prose li + li {
+    margin-top: var(--space-2);
+  }
+
+  .kc-prose a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+
+  .kc-prose blockquote {
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--amber-ink);
+    color: var(--ink-muted);
+  }
+
+  .kc-prose code {
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-sunken);
+    font: 14px/22px var(--font-mono);
+  }
+
+  .kc-prose pre {
+    overflow-x: auto;
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--surface-sunken);
+  }
+
+  .kc-prose pre code {
+    padding: 0;
+    background: none;
+  }
+
+  .kc-prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+</style>

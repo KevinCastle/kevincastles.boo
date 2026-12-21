@@ -24,7 +24,7 @@ export interface TerminalProject {
   name: string;
   skillsTitle: string;
   href: string;
-  repoUrl: string;
+  repoUrl?: string;
 }
 
 export interface TerminalStrings {
@@ -150,8 +150,9 @@ export function runCommand(
           [{ text: project.name, tone: 'strong' }, ' — ', project.skillsTitle],
           [
             { text: s.projectsCase, href: project.href },
-            { text: '  ·  ', tone: 'muted' },
-            { text: s.projectsRepo, href: project.repoUrl, external: true },
+            ...(project.repoUrl
+              ? [{ text: '  ·  ', tone: 'muted' as const }, { text: s.projectsRepo, href: project.repoUrl, external: true }]
+              : []),
           ],
         ]),
       };

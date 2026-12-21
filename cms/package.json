@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "atril-cms": "^0.3.0"
+    "atril-cms": "^0.4.0"
   },
   "scripts": {
     "dev": "atril dev",

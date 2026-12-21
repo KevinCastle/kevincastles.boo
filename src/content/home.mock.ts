@@ -8,7 +8,6 @@ import type {
   Experience,
   Favorite,
   Profile,
-  Project,
   StackGroup,
   Uses,
 } from './types';
@@ -30,7 +29,7 @@ export const profile: Profile = {
   github: 'https://github.com/KevinCastle',
   githubLogin: 'KevinCastle',
   linkedin: 'https://linkedin.com/in/kevincastillo-dev',
-  email: 'kevcastlesboo@gmail.com',
+  email: 'kevinacastles@gmail.com',
   // TODO: agregar el PDF generado con RenderCV.
   cvUrl: '/cv/kevin-castillo-cv.pdf',
   status: 'open to opportunities',
@@ -72,24 +71,7 @@ export const funFacts: string[] = [
   '[Your fun fact]',
 ];
 
-export const projects: Project[] = [
-  {
-    slug: 'atril',
-    name: 'Atril',
-    skillsTitle: 'Serverless architecture, DX & AI tooling',
-    summary: 'A tiny headless CMS for custom sites — and the CMS behind this portfolio.',
-    stack: ['Vue 3', 'TypeScript', 'Hono', 'Cloudflare'],
-    repoUrl: 'https://github.com/KevinCastle/atril-cms',
-  },
-  {
-    slug: 'email-builder',
-    name: 'Email builder',
-    skillsTitle: '[What it demonstrates]',
-    summary: '[One line about the email builder]',
-    stack: ['[Stack]'],
-    repoUrl: 'https://github.com/KevinCastle/email-builder',
-  },
-];
+export { projects } from './projects.mock';
 
 export const favorites: Favorite[] = [
   { title: 'Persona 5 Royal', kind: 'Playing' },

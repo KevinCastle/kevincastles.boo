@@ -1,0 +1,35 @@
+---
+/** Una imagen del caso de estudio: local (astro:assets) o subida a Atril, con pie opcional. */
+import { Image } from 'astro:assets';
+import type { CaseImage } from '../../content/types';
+
+interface Props {
+  image: CaseImage;
+  /** Para `sizes`: el ancho máximo con que se muestra. */
+  maxWidth?: number;
+  eager?: boolean;
+  class?: string;
+}
+
+const { image, maxWidth = 736, eager = false, class: className } = Astro.props;
+const sizes = `(width < ${maxWidth + 64}px) 100vw, ${maxWidth}px`;
+---
+
+<figure class:list={['kc-case-figure', className]}>
+  <div class="kc-case-figure__frame">
+    {
+      typeof image.src === 'string' ? (
+        <img src={image.src} alt={image.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      ) : (
+        <Image
+          src={image.src}
+          alt={image.alt}
+          widths={[480, 768, 1080, 1440].filter((w) => w <= maxWidth * 2)}
+          sizes={sizes}
+          loading={eager ? 'eager' : 'lazy'}
+        />
+      )
+    }
+  </div>
+  {image.caption && <figcaption>{image.caption}</figcaption>}
+</figure>
