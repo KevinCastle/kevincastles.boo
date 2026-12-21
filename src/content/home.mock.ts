@@ -8,14 +8,10 @@ import type {
   Experience,
   Favorite,
   Profile,
-  Project,
   StackGroup,
   Uses,
 } from './types';
 import deskPhoto from '../assets/images/desk-keyboard.webp';
-// Imágenes de relleno para probar la plantilla del caso de estudio.
-import mapDark from '../assets/images/map-dark.webp';
-import mapLight from '../assets/images/map-light.webp';
 
 export const profile: Profile = {
   name: 'Kevin Castillo',
@@ -75,84 +71,7 @@ export const funFacts: string[] = [
   '[Your fun fact]',
 ];
 
-export const projects: Project[] = [
-  {
-    slug: 'atril',
-    name: 'Atril',
-    skillsTitle: 'Serverless architecture, DX & AI tooling',
-    summary: 'A tiny headless CMS for custom sites — and the CMS behind this portfolio.',
-    stack: ['Vue 3', 'TypeScript', 'Hono', 'Cloudflare'],
-    repoUrl: 'https://github.com/KevinCastle/atril-cms',
-    facts: [
-      { label: 'Year', value: '2026' },
-      { label: 'Role', value: 'Design & development' },
-      { label: 'Type', value: 'Open source' },
-      { label: 'Runs on', value: 'Cloudflare Workers' },
-    ],
-    cover: { src: mapDark, alt: '[Placeholder: screenshot of the Atril panel]' },
-    highlights: [
-      'Runs entirely on Cloudflare, inside the free plan for a small site.',
-      'Editors publish from a form: no Git, Markdown or pull requests.',
-      'Exposes an MCP server with OAuth so an assistant can edit content.',
-    ],
-    sections: [
-      {
-        kind: 'text',
-        eyebrow: 'The problem',
-        heading: 'Custom sites, stuck owners',
-        body: '<p>Small custom sites need a way for their owners to edit text without learning Git. [Placeholder: write the full story here.]</p><p>Existing headless CMSs were either too big to host for free or too rigid for a one-page site.</p>',
-      },
-      {
-        kind: 'stats',
-        heading: 'At a glance',
-        stats: [
-          { value: '1', label: 'config file defines everything editable' },
-          { value: '4', label: 'Cloudflare services: Worker, D1, R2 and KV' },
-          { value: '2', label: 'sites run on it, this one included' },
-        ],
-      },
-      {
-        kind: 'split',
-        eyebrow: 'Approach',
-        heading: 'A panel generated from one file',
-        body: '<p>Fields are declared once in <code>atril.config.ts</code>. The panel, the validation and the public JSON API all come from that file.</p><ul><li>A <strong>Hono</strong> Worker with D1, R2 and KV.</li><li>A Vue 3 + Tiptap panel.</li></ul>',
-        images: [{ src: deskPhoto, alt: '[Placeholder: the config file next to the panel it generates]', caption: '[Placeholder caption]' }],
-      },
-      {
-        kind: 'callout',
-        eyebrow: 'Decision',
-        heading: 'Drafts by default for AI assistants',
-        body: '<p>Assistants connected through MCP save drafts unless the owner says otherwise, so nothing goes live without a person looking at it.</p>',
-      },
-      {
-        kind: 'media',
-        heading: 'Screens',
-        images: [
-          { src: mapDark, alt: '[Placeholder: panel, dark theme]', caption: '[Placeholder caption]' },
-          { src: mapLight, alt: '[Placeholder: panel, light theme]', caption: '[Placeholder caption]' },
-        ],
-      },
-      {
-        kind: 'quote',
-        quote: '[Placeholder: a line from someone who uses Atril to edit their site.]',
-        cite: '[Name, role]',
-      },
-      {
-        kind: 'text',
-        eyebrow: 'What I learned',
-        heading: 'Small scope is a feature',
-        body: '<p>[Placeholder: what went well, what I would do differently and what comes next.]</p>',
-      },
-    ],
-  },
-  {
-    slug: 'email-builder',
-    name: 'Email builder',
-    skillsTitle: '[What it demonstrates]',
-    summary: '[One line about the email builder]',
-    stack: ['[Stack]'],
-  },
-];
+export { projects } from './projects.mock';
 
 export const favorites: Favorite[] = [
   { title: 'Persona 5 Royal', kind: 'Playing' },

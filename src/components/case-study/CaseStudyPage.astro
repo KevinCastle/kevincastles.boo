@@ -452,10 +452,10 @@ const toc = [
     align-items: center;
   }
 
-  /* Una captura vertical no debe estirar la sección: se recorta al centro. */
+  /* Una captura vertical (un teléfono) no debe estirar la sección: se achica entera, sin recortar. */
   .kc-case-section--split .kc-case-figure img {
-    max-height: 32rem;
-    object-fit: cover;
+    max-height: 36rem;
+    object-fit: contain;
   }
 
   .kc-case-section__text {
