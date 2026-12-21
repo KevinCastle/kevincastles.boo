@@ -35,7 +35,7 @@ const tatacare: Project = {
   slug: 'tatacare',
   name: 'TataCare',
   skillsTitle: 'Full-stack product, privacy & offline-first PWA',
-  summary: 'A care-coordination app for families looking after an older relative. Live, and used by my own family.',
+  summary: 'A care-coordination app for families looking after an older relative. Live at tatacare.app.',
   stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind'],
   demoUrl: 'https://tatacare.app',
   facts: [
@@ -125,11 +125,9 @@ const tatacare: Project = {
     },
     {
       kind: 'text',
-      eyebrow: 'What I learned',
-      heading: '[Your takeaway, in one line]',
-      body:
-        '<p>[Placeholder: what using it with your own family taught you, in your own words.]</p>' +
-        '<p>Next: a redesign, native apps for iOS and Android, and opening it carefully to more families.</p>',
+      eyebrow: 'What’s next',
+      heading: 'A redesign and native apps',
+      body: '<p>Next comes a redesign, native apps for iOS and Android, and opening it carefully to more families.</p>',
     },
   ],
 };
