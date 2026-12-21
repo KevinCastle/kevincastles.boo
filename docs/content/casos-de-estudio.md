@@ -501,7 +501,7 @@ La versión en inglés es la misma de `src/content/projects.mock.ts`.
   - ES: Trabajo para clientes: diseño, desarrollo y una extensión propia del CMS
 - **Bajada**
   - EN: A one-page site for an agronomist in Santiago, with every text editable in Atril and a garden planner for her quotes.
-  - ES: Un sitio de una página para una ingeniera agrónoma en Santiago, con todos los textos editables en Atril y un planificador de jardines para sus presupuestos.
+  - ES: Un sitio de una página para una ingeniera agrónoma en Santiago, editable en Atril y con un planificador de jardines para cotizar.
 - **Stack:** Astro · TypeScript · CSS · Atril · Cloudflare Pages
 - **Repositorio:** https://github.com/KevinCastle/carolina-ceron
 - **Demo:** https://carolinaceron.cl
