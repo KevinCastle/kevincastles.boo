@@ -1,6 +1,7 @@
 ---
 import { CheckIcon, CopyIcon, EnvelopeSimpleIcon, LinkedinLogoIcon, DownloadSimpleIcon } from '@phosphor-icons/react/dist/ssr';
 import Button from '../ui/Button.astro';
+import Mascot from '../ui/Mascot.astro';
 import { useTranslations, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -30,37 +31,40 @@ function utcOffset(zone: string): string | undefined {
 const meta = [location, utcOffset(timeZone), t('cta.languages')].filter(Boolean).join(' · ');
 ---
 
-<section class="kc-cta kc-glass" aria-labelledby="cta-title">
-  <div class="flex flex-col gap-3">
-    <p class="kc-cta__status">{t('cta.status')}</p>
-    <h2 id="cta-title" class="kc-cta__title">{t('cta.title')}</h2>
-    <p class="text-body text-ink-muted">{meta}</p>
-  </div>
-  <div class="flex flex-col gap-3">
-    <div class="kc-cta__email" data-copy-email={email}>
-      <span class="kc-cta__address">{email}</span>
-      <button type="button" class="kc-btn kc-btn--icon kc-cta__copy" aria-label={t('cta.copy')} hidden>
-        <CopyIcon size={18} aria-hidden="true" className="kc-cta__copy-idle" />
-        <CheckIcon size={18} aria-hidden="true" className="kc-cta__copy-done" />
-      </button>
-      <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+<div class="kc-cta-wrap">
+  <Mascot />
+  <section class="kc-cta kc-glass" aria-labelledby="cta-title">
+    <div class="flex flex-col gap-3">
+      <p class="kc-cta__status">{t('cta.status')}</p>
+      <h2 id="cta-title" class="kc-cta__title">{t('cta.title')}</h2>
+      <p class="text-body text-ink-muted">{meta}</p>
     </div>
-    <div class="flex flex-wrap gap-2">
-      <Button variant="primary" href={`mailto:${email}`} class="kc-cta__btn">
-        <EnvelopeSimpleIcon slot="icon" size={18} aria-hidden="true" />
-        {t('cta.contact')}
-      </Button>
-      <Button href={linkedin} external class="kc-cta__btn">
-        <LinkedinLogoIcon slot="icon" size={18} aria-hidden="true" />
-        LinkedIn
-      </Button>
-      <Button href={cvUrl} download class="kc-cta__btn" aria-label={t('intro.downloadCv')}>
-        <DownloadSimpleIcon slot="icon" size={18} aria-hidden="true" />
-        CV
-      </Button>
+    <div class="flex flex-col gap-3">
+      <div class="kc-cta__email" data-copy-email={email}>
+        <span class="kc-cta__address">{email}</span>
+        <button type="button" class="kc-btn kc-btn--icon kc-cta__copy" aria-label={t('cta.copy')} hidden>
+          <CopyIcon size={18} aria-hidden="true" className="kc-cta__copy-idle" />
+          <CheckIcon size={18} aria-hidden="true" className="kc-cta__copy-done" />
+        </button>
+        <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <Button variant="primary" href={`mailto:${email}`} class="kc-cta__btn">
+          <EnvelopeSimpleIcon slot="icon" size={18} aria-hidden="true" />
+          {t('cta.contact')}
+        </Button>
+        <Button href={linkedin} external class="kc-cta__btn">
+          <LinkedinLogoIcon slot="icon" size={18} aria-hidden="true" />
+          LinkedIn
+        </Button>
+        <Button href={cvUrl} download class="kc-cta__btn" aria-label={t('intro.downloadCv')}>
+          <DownloadSimpleIcon slot="icon" size={18} aria-hidden="true" />
+          CV
+        </Button>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <script is:inline define:vars={{ copied: t('cta.copied') }}>
   // Copiar el correo: el botón solo aparece si el navegador permite escribir en el portapapeles.
@@ -88,6 +92,21 @@ const meta = [location, utcOffset(timeZone), t('cta.languages')].filter(Boolean)
 </script>
 
 <style is:global>
+  /* La mascota asoma por arriba de la tarjeta, que recorta su contenido: por eso va en un contenedor. */
+  .kc-cta-wrap {
+    --mascot-width: 172px;
+    --mascot-height: 126px;
+    position: relative;
+    /* Hueco para la cabeza: su alto menos parte del gap de la página, para no tapar lo de arriba. */
+    margin-top: calc(var(--mascot-height) - 1rem);
+  }
+  @media (min-width: 768px) {
+    .kc-cta-wrap {
+      --mascot-width: 212px;
+      --mascot-height: 156px;
+    }
+  }
+
   .kc-cta {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
